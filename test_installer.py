@@ -97,6 +97,12 @@ class Teste(unittest.TestCase):
         self.assertIn("que tem as suas escolhas", self.roda("--remover", "--sim"))
         self.assertEqual(self.le(".skill-cores/config.toml"), escolhas)
 
+    def test_escolhas_vazias_da_1_0_0(self):
+        self.roda("--para", "claude", "--sim")
+        (self.p / ".skill-cores/config.toml").write_text('[palette]\ntone = ""\ngame = ""\n', encoding="utf-8")
+        self.roda("--remover", "--sim")
+        self.assertEqual(self.foto(), {})
+
     def test_skill_da_pessoa_com_o_mesmo_nome_fica(self):
         minha = self.p / ".claude/skills/color-game/SKILL.md"
         minha.parent.mkdir(parents=True)

@@ -37,4 +37,4 @@ The build writes `tokens.css` (light, dark by system preference or `data-theme`)
 
 ## Deliver
 
-Fix any FAIL first. Then give the credit line ("Combination #170 from Sanzo Wada's *A Dictionary of Color Combinations*"), the role of each color with hex, and what was derived or adjusted. If other skills handle the interface design, this one only supplies the colors; they decide the rest.
+Fix any FAIL first. Fonts and text sizes are chosen with `typography`. Then give the credit line ("Combination #170 from Sanzo Wada's *A Dictionary of Color Combinations*"), the role of each color with hex, and what was derived or adjusted. If other skills handle the interface design, this one only supplies the colors; they decide the rest.
