@@ -98,6 +98,13 @@ class CriarFonte(unittest.TestCase):
                     self.confere(f)
             pathlib.Path(t, "l.json").write_text(re.search(r"```json\n(.*?)```", texto, re.S)[1], encoding="utf-8")
             self.fm("strokes", "--name", "Mudada", "--letters", "l.json", "--out", "m", em=t)
+            # Sem a opção, a letra gasta sai igual à de antes. Com ela, outra
+            fontes = []
+            for i, extra in enumerate(([], ["--worn-size", "1"], ["--worn-size", "2.2"])):
+                self.fm("strokes", "--name", "Gasta", "--worn", "4", *extra, "--out", f"g{i}", em=t)
+                fontes.append(pathlib.Path(t, f"g{i}/Gasta-Regular.ttf").stat().st_size)
+            self.assertEqual(fontes[0], fontes[1])
+            self.assertNotEqual(fontes[0], fontes[2])
             pathlib.Path(t, "p.txt").write_text(re.search(r"```text\n(.*?)```", texto, re.S)[1], encoding="utf-8")
             self.fm("pixel", "--name", "Mudada", "--drawing", "p.txt", "--bold", "--wide", "--out", "p", em=t)
             pathlib.Path(t, "ruim.txt").write_text("A ### #\n", encoding="utf-8")

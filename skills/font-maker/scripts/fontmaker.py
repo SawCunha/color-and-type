@@ -5,7 +5,7 @@
 """Makes fonts: pixel, title fonts from strokes, fonts from a drawing, and missing accents in open fonts.
 
   fontmaker.py strokes  --name "My Title" --out DIR [--weight 110] [--width 1] [--xheight .72] [--contrast 1] [--corner round|sharp|cut] [--radius .5]
-                        [--ends flat|round] [--slant 0] [--space 1] [--stencil] [--inline] [--slice] [--worn 0-10] [--rough 0-10] [--drip 0-10]
+                        [--ends flat|round] [--slant 0] [--space 1] [--stencil] [--inline] [--slice] [--worn 0-10] [--worn-size 1] [--rough 0-10] [--drip 0-10]
                         [--bounce 0-10] [--flare -10 to 10] [--letters my-letters.json]
   fontmaker.py pixel    --name "My Pixel" --out DIR [--drawing my-letters.txt] [--bold] [--wide]
   fontmaker.py template --out sheet.png                       page to print, or to draw on a tablet
@@ -447,7 +447,7 @@ def effects(p, a, rnd, cap):
         f = a.flare * .085
         p = bend(p, lambda x, y: (cx + (x - cx) * (1 + f * (.5 - y / cap)), y))
     if a.worn:
-        p = wear(p, a.worn, a.weight, rnd)
+        p = wear(p, a.worn, a.weight, rnd, a.worn_size)
     if a.rough:  # short, uneven bites and splinters along the border
         r = a.rough * a.weight * .013
         def shake(x, y):
@@ -493,14 +493,14 @@ def drip(p, level, weight, rnd):
     return joined(*drops)
 
 
-def wear(p, level, weight, rnd):
-    """Scratches and chips, the same on every run with the same --seed."""
+def wear(p, level, weight, rnd, size=1):
+    """Scratches and chips, the same on every run with the same --seed. Bigger ones come in smaller number, so small text shows them without dissolving."""
     if empty(p):
         return p
     x0, y0, x1, y1 = p.bounds
     holes = pathops.Path()
-    for _ in range(round(level * (x1 - x0) * (y1 - y0) / 42000)):
-        x, y, r = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(.05, .16) * weight
+    for _ in range(round(level * (x1 - x0) * (y1 - y0) / 42000 / size)):
+        x, y, r = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(.05, .16) * weight * size
         long = rnd.random() < .3
         pts = [(x + math.cos(i / 7 * math.tau) * r * rnd.uniform(.5, 1.2) * (2.6 if long else 1), y + math.sin(i / 7 * math.tau) * r * rnd.uniform(.4, 1.2) * (.45 if long else 1)) for i in range(7)]
         q = pathops.Path()
@@ -923,7 +923,7 @@ def main():
     s.add_argument("--contrast", type=float, default=1, help="horizontal strokes compared with vertical ones")
     s.add_argument("--corner", choices=("round", "sharp", "cut"), default="round"); s.add_argument("--radius", type=float, default=.5)
     s.add_argument("--ends", choices=("flat", "round"), default="flat"); s.add_argument("--slant", type=float, default=0); s.add_argument("--space", type=float, default=1)
-    s.add_argument("--stencil", action="store_true"); s.add_argument("--inline", action="store_true"); s.add_argument("--slice", action="store_true"); s.add_argument("--worn", type=float, default=0); s.add_argument("--rough", type=float, default=0); s.add_argument("--drip", type=float, default=0); s.add_argument("--bounce", type=float, default=0); s.add_argument("--flare", type=float, default=0); s.add_argument("--seed", type=int, default=1); s.add_argument("--letters")
+    s.add_argument("--stencil", action="store_true"); s.add_argument("--inline", action="store_true"); s.add_argument("--slice", action="store_true"); s.add_argument("--worn", type=float, default=0); s.add_argument("--worn-size", type=float, default=1); s.add_argument("--rough", type=float, default=0); s.add_argument("--drip", type=float, default=0); s.add_argument("--bounce", type=float, default=0); s.add_argument("--flare", type=float, default=0); s.add_argument("--seed", type=int, default=1); s.add_argument("--letters")
     s = cmd("pixel"); s.add_argument("--drawing"); s.add_argument("--bold", action="store_true"); s.add_argument("--wide", action="store_true")
     cmd("template", False)
     s = cmd("trace"); s.add_argument("photo"); s.add_argument("--smooth", type=float, default=1); s.add_argument("--space", type=float, default=1); s.add_argument("--ink", type=int, default=140)
