@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>color-and-type: cores e fontes para jogos e sites</title>
+<meta name="description" content="Skills para Claude Code, OpenCode e Antigravity que escolhem, aplicam e testam cores e fontes em jogos, sites e apps.">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face {
+  font-family: 'Faixa';
+  src: url('fonts/Faixa.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('fonts/HankenGrotesk.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Young Serif';
+  src: url('fonts/YoungSerif.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('fonts/Nunito.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Blocos';
+  src: url('fonts/Blocos.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('fonts/Figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Calafrio';
+  src: url('fonts/Calafrio.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Penumbra';
+  src: url('fonts/Penumbra.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gargalhada';
+  src: url('fonts/Gargalhada.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Narigudo';
+  src: url('fonts/Narigudo.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sucata';
+  src: url('fonts/Sucata.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Letreiro';
+  src: url('fonts/Letreiro.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('fonts/Orbitron.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Oxanium';
+  src: url('fonts/Oxanium.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anton';
+  src: url('fonts/Anton.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Teko';
+  src: url('fonts/Teko.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Faixa Fallback';
+  src: local('Arial');
+  size-adjust: 87.1%;
+  ascent-override: 119.7%;
+  descent-override: 24.8%;
+  line-gap-override: 0.0%;
+}
+@font-face {
+  font-family: 'Hanken Grotesk Fallback';
+  src: local('Arial');
+  size-adjust: 100.8%;
+  ascent-override: 99.2%;
+  descent-override: 30.1%;
+  line-gap-override: 0.0%;
+}
+@font-face {
+  font-family: 'Young Serif Fallback';
+  src: local('Times New Roman');
+  size-adjust: 126.4%;
+  ascent-override: 82.8%;
+  descent-override: 29.0%;
+  line-gap-override: 0.0%;
+}
+@font-face {
+  font-family: 'Nunito Fallback';
+  src: local('Arial');
+  size-adjust: 96.7%;
+  ascent-override: 104.6%;
+  descent-override: 36.5%;
+  line-gap-override: 0.0%;
+}
+@font-face {
+  font-family: 'Blocos Fallback';
+  src: local('Arial');
+  size-adjust: 94.0%;
+  ascent-override: 88.6%;
+  descent-override: 17.7%;
+  line-gap-override: 0.0%;
+}
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial');
+  size-adjust: 98.8%;
+  ascent-override: 96.1%;
+  descent-override: 25.3%;
+  line-gap-override: 0.0%;
+}
+
+:root{--lead:#a7d4e4;--on-lead:#111111;--background:#ecfaff;--surface:#d9f2fa;--surface-raised:#f7fdff;--surface-overlay:#ffffff;--shadow:#232e42;--text:#151f32;--text-muted:#5c667b;--border:#7d8799;--primary:#bc892b;--on-primary:#0b0f18;--primary-text:#875f08;--primary-ui:#b2801e;--primary-soft:#bc892b;--on-primary-soft:#0b0f18;--secondary:#0c1d43;--on-secondary:#ffffff;--secondary-text:#0c1d43;--secondary-ui:#0c1d43;--accent:#a7d4e4;--on-accent:#0b0f18;--accent-text:#416b79;--accent-ui:#648f9e;--font-title:'Faixa', 'Faixa Fallback', sans-serif;--font-text:'Hanken Grotesk', 'Hanken Grotesk Fallback', sans-serif;--text-caption:0.8rem;--leading-caption:1.45;--text-body:clamp(1rem, 0.9755rem + 0.109vw, 1.062rem);--leading-body:1.5;--text-lead:clamp(1.25rem, 1.199rem + 0.228vw, 1.381rem);--leading-lead:1.45;--text-h3:clamp(1.562rem, 1.471rem + 0.405vw, 1.796rem);--leading-h3:1.22;--text-h2:clamp(1.953rem, 1.804rem + 0.663vw, 2.334rem);--leading-h2:1.22;--text-h1:clamp(2.441rem, 2.209rem + 1.03vw, 3.035rem);--leading-h1:1.22;--text-display:clamp(3.052rem, 2.702rem + 1.55vw, 3.945rem);--leading-display:1.22;--weight-title:400;--weight-text:400;--weight-strong:700;--measure:56ch;}@media(prefers-color-scheme:dark){:root{--background:#0c111d;--surface:#171e2c;--surface-raised:#222b3d;--surface-overlay:#2d384d;--shadow:#00010b;--text:#ddeff5;--text-muted:#acb8cf;--border:#60697a;--primary:#bc892b;--on-primary:#0b0f18;--primary-text:#bf8c2f;--primary-ui:#bc892b;--primary-soft:#be975a;--on-primary-soft:#0b0f18;--secondary:#0c1d43;--on-secondary:#ffffff;--secondary-text:#7e96c5;--secondary-ui:#536995;--accent:#a7d4e4;--on-accent:#0b0f18;--accent-text:#a7d4e4;--accent-ui:#a7d4e4;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--text);font:var(--weight-text) var(--text-body)/var(--leading-body) var(--font-text);transition:background-color .35s,color .35s}
+h1,h2,h3{font-family:var(--font-title);font-weight:var(--weight-title);text-wrap:balance;margin:0}
+h2{font-size:var(--text-h1);line-height:var(--leading-h1)}
+h3{font-size:var(--text-h3);line-height:var(--leading-h3)}
+p{margin:0;max-width:var(--measure);text-wrap:pretty}
+a{color:var(--primary-text);text-underline-offset:.18em}
+strong{font-weight:var(--weight-strong)}
+button{font:inherit;font-size:max(16px,1em);color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.w{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+
+/* abertura: um cartão do livro */
+.capa{background:var(--lead);color:var(--on-lead);transition:background-color .35s,color .35s;padding:1.25rem 0 clamp(2.5rem,7vw,5rem)}
+.topo{display:flex;justify-content:space-between;gap:1rem;font-weight:var(--weight-strong)}
+.capa a{color:inherit}
+.capa h1{font-size:clamp(3.3rem,1.2rem + 10.5vw,10.5rem);line-height:max(1.06,calc(var(--leading-h1) - .16));margin:clamp(2.5rem,8vw,6rem) 0 1.5rem;max-width:13ch}
+[data-tipo="2"] .capa h1{font-size:clamp(2.4rem,1rem + 6.4vw,6rem)}[data-tipo="1"] .capa h1{font-size:clamp(2.4rem,1rem + 6.2vw,6rem)}
+.capa p{font-size:var(--text-lead);line-height:var(--leading-lead)}
+.faixas{list-style:none;margin:0;padding:0}
+.faixas li{transition:background-color .35s,color .35s;padding:.7rem 0}
+.faixas .w{display:flex;justify-content:space-between;gap:1rem}
+.faixas code{font:inherit;font-variant-numeric:tabular-nums}
+.troca{background:var(--surface);padding:1.75rem 0}
+.troca .w{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:var(--weight-strong);padding:0;margin-bottom:.6rem}
+.op{margin-top:0!important;display:flex;flex-wrap:wrap;gap:.5rem}
+.op button{background:var(--surface-overlay);border:1.5px solid var(--border);padding:.5rem .85rem;min-height:44px;display:flex;align-items:center;gap:.55rem;text-align:left}
+.op button[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.mini{display:grid;width:26px;height:26px;overflow:hidden;flex:none}
+section{padding:clamp(3.5rem,9vw,6.5rem) 0}
+section>.w>p,.lado>div>p{margin-top:1rem}
+
+/* instalar */
+.cmd{display:flex;align-items:stretch;border:1.5px solid var(--border);background:var(--surface-overlay);margin-top:.6rem}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;padding:.85rem 1rem;font:.95rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cmd button{border:0;background:var(--primary-soft);color:var(--on-primary-soft);padding:0 1.1rem;font-weight:var(--weight-strong);min-width:6.2rem}
+.passos{margin:2rem 0 0;padding:0;list-style:none;display:grid;gap:2.25rem;counter-reset:p}
+.passos li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);counter-increment:p}
+.passos li:before{content:counter(p);font:var(--weight-title) var(--text-h2)/1 var(--font-title);color:var(--primary-text)}
+.passos p{margin-top:.35rem}.passos .so{margin-top:1rem;font-weight:var(--weight-strong)}
+
+/* jogo */
+.jogo{background:var(--surface)}
+.lado{display:grid;gap:2rem;margin-top:2.25rem;align-items:start}
+.cena svg{display:block;width:100%;height:auto}
+.cena .op{margin-top:1rem}
+.cena fieldset{margin-top:1.25rem}
+.medida{list-style:none;margin:1rem 0 0;padding:0}
+.medida li{display:grid;grid-template-columns:minmax(0,1fr) 5rem 6.8rem;gap:.75rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+.medida i{display:block;height:10px;background:var(--border);opacity:.95;position:relative}
+.medida i b{position:absolute;inset:0 auto 0 0;background:var(--text)}
+.medida .ruim{font-weight:var(--weight-strong)}
+
+/* apps */
+.apps{list-style:none;margin:2.25rem 0 0;padding:0}
+.apps>li{display:grid;gap:1rem 2rem;padding:1.75rem 0;border-top:1.5px solid var(--border)}
+.apps h3+p{margin-top:.25rem}
+.apps .ad{margin:1rem 0 0;max-width:30rem}
+.ad>div{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 2.5rem;gap:.9rem;align-items:center;padding:.3rem 0;border:0}
+.ad dt{font:var(--weight-text) var(--text-body)/1.4 var(--font-text)}
+.ad dd:last-child{font-weight:var(--weight-strong);font-variant-numeric:tabular-nums;text-align:right}
+.tira{display:flex;height:2.4rem}.tira i{flex:1}
+.apps .peca{margin-top:.6rem}
+
+/* letra */
+.prova{display:grid;gap:clamp(2.5rem,6vw,4rem);margin-top:2.5rem}
+.par{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:1.25rem}
+figure{margin:0}
+figure{display:grid;grid-template-rows:1fr auto}figure>div{background:var(--surface-raised);border:1px solid var(--border);padding:1.25rem 1.4rem;min-height:10.5rem;display:grid;align-content:center;overflow:hidden}
+figcaption{margin-top:.55rem;color:var(--text-muted)}
+.til{font-size:clamp(2.6rem,1.8rem + 3vw,4rem);line-height:1.3}
+.alt{font-family:Anton,sans-serif;font-size:clamp(2.1rem,1.6rem + 2vw,3rem)}
+.num{font-size:2.6rem;line-height:1.15;text-align:left}.num span{display:block}
+
+/* criar */
+.criar{background:var(--surface)}
+.campo{display:block;margin-top:2rem;font-weight:var(--weight-strong)}
+.campo input{display:block;width:100%;margin-top:.5rem;padding:.8rem 1rem;font:var(--weight-text) var(--text-lead)/1.4 var(--font-text);color:var(--text);background:var(--surface-overlay);border:1.5px solid var(--border);border-radius:0}
+.amostras{list-style:none;margin:1rem 0 0;padding:0}
+.amostras li{padding:1.75rem 0;border-top:1.5px solid var(--border)}
+.amostras .g{font-size:clamp(2.2rem,1.5rem + 2.6vw,3.6rem);line-height:1.35;overflow-wrap:anywhere;min-height:1.25em}
+.amostras p{margin-top:.6rem;max-width:none}.amostras p+p{color:var(--text-muted);margin-top:.2rem}
+
+/* processo */
+.etapas{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:2.5rem 2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));counter-reset:e}
+.etapas li{counter-increment:e}.etapas h3{margin-top:.9rem}.etapas h3:before{content:counter(e) ". "}
+.etapas p{margin-top:.25rem}
+.q{background:var(--surface-raised);border:1px solid var(--border);padding:.75rem}
+.q svg{display:block;width:100%;height:auto}
+.ficha{display:grid;gap:2rem;margin-top:clamp(3rem,7vw,4.5rem);align-items:start}
+.ficha .alfa{font:400 clamp(1.7rem,1.2rem + 1.6vw,2.5rem)/1.45 Calafrio,sans-serif;margin-top:1rem;max-width:none;overflow-wrap:anywhere}
+.ficha dl{margin:0}.ficha dl>div{padding:.6rem 0;border-top:1px solid var(--border);gap:.15rem 1.25rem}
+.ficha dt{font:var(--weight-strong) var(--text-body)/var(--leading-body) var(--font-text)}
+.rec{margin-top:3rem}.rec+p{margin-top:.35rem}
+.fecho{margin-top:2.5rem!important}
+
+/* skills */
+dl{margin:2.25rem 0 0}
+dl>div{display:grid;gap:.35rem 2rem;padding:1.4rem 0;border-top:1.5px solid var(--border)}
+dt{font:var(--weight-title) var(--text-h3)/var(--leading-h3) var(--font-title)}
+dd{margin:0}dd p+p{margin-top:.5rem}
+q{quotes:"“" "”"}
+.peca{color:var(--text-muted)}
+.fim{background:var(--secondary);color:var(--on-secondary);padding:clamp(3rem,7vw,5rem) 0}
+.fim a{color:inherit}.fim ul{padding-left:1.1rem;margin:1rem 0 0}.fim li{max-width:var(--measure);margin-top:.5rem}
+.fim p{margin-top:1.75rem}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:56rem){
+ .lado{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3rem}
+ dl>div{grid-template-columns:15rem minmax(0,1fr)}
+ .apps>li{grid-template-columns:15rem minmax(0,1fr)}.ad>div{grid-template-columns:4.5rem minmax(0,1fr) 2.5rem}
+ .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem}.ficha dl>div{grid-template-columns:11rem minmax(0,1fr)}
+ .amostras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="capa"><div class="w">
+ <div class="topo"><span>color-and-type</span><a href="https://github.com/SawCunha/color-and-type">GitHub</a></div>
+ <h1>Cor e letra que funcionam na tela</h1>
+ <p>Seis skills para o seu agente de código escolher, testar e criar cores e fontes para jogos, sites e apps. Você pede em português; ele mostra opções, mede e entrega os arquivos.</p>
+</div></header>
+<ul class="faixas" id="faixas" aria-label="Outras cores desta combinação"></ul>
+<div class="troca"><div class="w">
+ <fieldset><legend>Troque as cores desta página</legend><div class="op" id="cores"></div></fieldset>
+ <fieldset><legend>Troque as fontes</legend><div class="op" id="fontes"></div></fieldset>
+</div></div>
+
+<main>
+<section id="usar"><div class="w">
+ <h2>Como usar</h2>
+ <ol class="passos">
+  <li><div><h3>Instale na pasta do projeto</h3><p>Funciona com Claude Code, OpenCode e Antigravity. O instalador cuida do resto e pergunta para qual deles instalar.</p>
+   <p class="so">Linux e macOS</p><div class="cmd"><code>curl -fsSL https://github.com/SawCunha/color-and-type/releases/latest/download/install.sh | sh</code><button type="button">Copiar</button></div>
+   <p class="so">Windows, no PowerShell</p><div class="cmd"><code>irm https://github.com/SawCunha/color-and-type/releases/latest/download/install.ps1 | iex</code><button type="button">Copiar</button></div></div></li>
+  <li><div><h3>Peça do seu jeito</h3><p>Abra o agente na mesma pasta e escreva o que quer:</p><div class="cmd"><code>Que cores e fontes combinam com este projeto? Mostra 3 opções de cada.</code><button type="button">Copiar</button></div></div></li>
+  <li><div><h3>Aprove uma opção</h3><p>A escolha fica anotada no projeto. A próxima conversa parte dela, sem escolher tudo de novo.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="jogo" id="jogo"><div class="w">
+ <h2>No jogo, cada cor tem um trabalho</h2>
+ <p>Verde para o jogador, vermelho para o inimigo, amarelo para a sucata: parece óbvio. Mude a visão para deuteranopia e veja os três virarem a mesma cor. Depois, troque a paleta.</p>
+ <div class="lado">
+  <div class="cena"><div id="cena"></div>
+   <fieldset><legend>Paleta</legend><div class="op" id="paletas"></div></fieldset>
+   <fieldset><legend>Quem está vendo</legend><div class="op" id="visoes"></div></fieldset></div>
+  <div><h3>O quanto dá para distinguir</h3><p>Abaixo de 12, o par se confunde e precisa de outra forma ou contorno. Esse limite é uma regra prática das skills, e a simulação é um cálculo, não um teste com pessoas.</p><ul class="medida" id="medida" aria-live="polite"></ul></div>
+ </div>
+</div></section>
+
+<section id="apps"><div class="w">
+ <h2>Já usado em três apps</h2>
+ <p>As cores destes apps foram conferidas com a skill, e as mudanças entraram nas versões de 30/12/2026. O número é a distância entre as duas cores mais parecidas: quanto maior, mais fácil de distinguir.</p>
+ <ul class="apps"><li><div><h3><a href="https://cuidadotododia.sawcunhaos.com.br">Cuidado Todo Dia</a></h3><p>Registro de pressão, glicemia, peso e remédios.</p></div><div><p>Os selos que dizem a gravidade da medida estavam parecidos demais entre si. Os turnos do dia passaram a usar a combinação 294.</p><dl class="ad"><div><dt>Antes</dt><dd><span class="tira" aria-hidden="true"><i style="background:#c9f4db"></i><i style="background:#f8e186"></i><i style="background:#fdb677"></i><i style="background:#ed8c80"></i><i style="background:#901211"></i></span></dd><dd>8</dd></div><div><dt>Depois</dt><dd><span class="tira" aria-hidden="true"><i style="background:#ddf8e8"></i><i style="background:#efcd45"></i><i style="background:#de8639"></i><i style="background:#a9231e"></i><i style="background:#540002"></i></span></dd><dd>15</dd></div></dl><p class="peca">Selos vizinhos, no pior tipo de visão. </p></div></li><li><div><h3><a href="https://riscai.sawcunhaos.com.br/">Riscaí</a></h3><p>Lista de compras de mercado.</p></div><div><p>No tema escuro, o carrinho quase sumia na lista, e “Subiu” se confundia com a cor de erro.</p><dl class="ad"><div><dt>Antes</dt><dd><span class="tira" aria-hidden="true"><i style="background:#f3b562"></i><i style="background:#ffa08f"></i></span></dd><dd>4</dd></div><div><dt>Depois</dt><dd><span class="tira" aria-hidden="true"><i style="background:#fed080"></i><i style="background:#ffa08f"></i></span></dd><dd>9</dd></div></dl><p class="peca">“Subiu” e erro, no pior tipo de visão. Ainda abaixo de 12, por isso o aviso também vem escrito.</p></div></li><li><div><h3><a href="https://fucim.sawcunhaos.com.br">Fucim</a></h3><p>O diário dos bichos da casa.</p></div><div><p>No tema escuro, os cartões de dois bichos podiam parecer da mesma cor. Cada um ganhou um tom escolhido à mão.</p><dl class="ad"><div><dt>Antes</dt><dd><span class="tira" aria-hidden="true"><i style="background:#503d01"></i><i style="background:#003454"></i><i style="background:#4f2600"></i><i style="background:#1e4c30"></i><i style="background:#474057"></i><i style="background:#452936"></i></span></dd><dd>4</dd></div><div><dt>Depois</dt><dd><span class="tira" aria-hidden="true"><i style="background:#574100"></i><i style="background:#003f7c"></i><i style="background:#522400"></i><i style="background:#053b2c"></i><i style="background:#362251"></i><i style="background:#70264f"></i></span></dd><dd>6</dd></div></dl><p class="peca">Os dois cartões mais parecidos, no pior tipo de visão. Ainda abaixo de 12, por isso cada cartão traz o nome do bicho.</p></div></li></ul>
+</div></section>
+
+<section class="jogo" id="letra"><div class="w">
+ <h2>Na letra, três coisas que quase ninguém confere</h2>
+ <div class="prova">
+  <div><h3>O til</h3><p>Uma fonte pode ter o “ã” e ainda assim escrever “nào”. Olhamos o til de 117 famílias, uma por uma.</p>
+   <div class="par"><figure><div class="til" style="font-family:Orbitron;font-weight:700">não, manhã</div><figcaption>Orbitron: o til parece crase</figcaption></figure><figure><div class="til" style="font-family:Oxanium;font-weight:700">não, manhã</div><figcaption>Oxanium: mesmo clima, til claro</figcaption></figure></div></div>
+  <div><h3>O acento na maiúscula</h3><p>Em título apertado, o Ç de uma linha bate no Á da linha de baixo. A altura certa muda de fonte para fonte, então o script mede.</p>
+   <div class="par"><figure><div class="alt" style="line-height:1.05"><span>FORÇA, CAÇA<br>ÁGUA, ÂNCORA</span></div><figcaption>Anton com altura de linha 1,05</figcaption></figure><figure><div class="alt" style="line-height:1.41"><span>FORÇA, CAÇA<br>ÁGUA, ÂNCORA</span></div><figcaption>Anton com 1,41, o que ela pede</figcaption></figure></div></div>
+  <div><h3>O número que muda</h3><p>Se cada algarismo tem uma largura, o contador treme a cada segundo. Compare onde cada linha termina.</p>
+   <div class="par"><figure><div class="num" style="font-family:Teko;font-weight:500"><span>1.111</span><span>7.171</span><span>8.888</span></div><figcaption>Teko: larguras diferentes</figcaption></figure><figure><div class="num" style="font-family:Oxanium;font-weight:600"><span>1.111</span><span>7.171</span><span>8.888</span></div><figcaption>Oxanium: larguras iguais</figcaption></figure></div></div>
+ </div>
+</div></section>
+
+<section id="criar"><div class="w">
+ <h2>Crie a sua fonte</h2>
+ <p>Terror, suspense, comédia ou o que o seu jogo pedir. As fontes abaixo foram feitas pela font-maker, cada uma a partir da frase embaixo do nome. Escreva o seu título para testar:</p>
+ <label class="campo">Texto das amostras<input id="texto" value="Ação à meia-noite" maxlength="40" autocomplete="off"></label>
+ <ul class="amostras" id="amostras"></ul>
+ <p class="fecho">Também dá para fotografar a sua letra em uma folha e transformá-la em fonte, ou completar o acento que falta em uma fonte aberta. Para texto longo, prefira uma fonte pronta.</p>
+</div></section>
+
+<section class="jogo" id="processo"><div class="w">
+ <h2>Como nasce uma fonte</h2>
+ <p>Do pedido ao arquivo, com a Calafrio. As imagens saíram do mesmo script que gera a fonte, e o destaque mostra o que entrou em cada etapa.</p>
+ <ol class="etapas"><li><div class="q"><svg viewBox="-30 -960 1840 1290" role="img" aria-label="Linhas e pontos da palavra nao" fill="currentColor"><polyline points="160,-54 160,-646 522,-54 522,-646" fill="none" stroke="currentColor" stroke-width="12"/><polyline points="815,-455 1091,-455 1091,-49" fill="none" stroke="currentColor" stroke-width="12"/><polyline points="1091,-49 815,-49 815,-282 1091,-282" fill="none" stroke="currentColor" stroke-width="12"/><polyline points="1358,-49 1358,-455 1646,-455 1646,-49 1358,-49" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="160" cy="-646" r="20" fill="var(--primary-ui)"/><circle cx="160" cy="-54" r="20" fill="var(--primary-ui)"/><circle cx="522" cy="-646" r="20" fill="var(--primary-ui)"/><circle cx="522" cy="-54" r="20" fill="var(--primary-ui)"/><circle cx="815" cy="-455" r="20" fill="var(--primary-ui)"/><circle cx="815" cy="-282" r="20" fill="var(--primary-ui)"/><circle cx="815" cy="-49" r="20" fill="var(--primary-ui)"/><circle cx="1091" cy="-455" r="20" fill="var(--primary-ui)"/><circle cx="1091" cy="-282" r="20" fill="var(--primary-ui)"/><circle cx="1091" cy="-49" r="20" fill="var(--primary-ui)"/><circle cx="1358" cy="-455" r="20" fill="var(--primary-ui)"/><circle cx="1358" cy="-49" r="20" fill="var(--primary-ui)"/><circle cx="1646" cy="-455" r="20" fill="var(--primary-ui)"/><circle cx="1646" cy="-49" r="20" fill="var(--primary-ui)"/></svg></div><h3>Esqueleto</h3><p>Cada letra começa como linhas e pontos. É aqui que ela ganha a forma.</p></li><li><div class="q"><svg viewBox="-30 -960 1840 1290" role="img" aria-label="A palavra nao com traço grosso" fill="currentColor"><path d="M229 -423V0H101V-700H204L462 -277V-700H590V0H487Z"/><path d="M1018 -406H743V-504H1072L1133 -452V0H804L743 -52V-279L804 -331H1018ZM1018 -233H858V-98H1018Z"/><path d="M1359 0 1297 -53V-451L1359 -504H1639L1701 -451V-53L1639 0ZM1412 -98H1586V-406H1412Z"/></svg></div><h3>Espessura</h3><p>As linhas engordam. As horizontais ficam um pouco mais finas, para o olho ver tudo igual.</p></li><li><div class="q"><svg viewBox="-30 -960 1840 1290" role="img" aria-label="A palavra nao com a borda irregular" fill="currentColor"><path d="M238 -426 233 -387 232 -350 230 -307 236 -265 235 -227 236 -189 229 -150 236 -112 233 -78 228 -43 234 2 192 -1 145 -4 110 1 101 -36 104 -77 110 -111 101 -146 105 -185 108 -218 104 -260 105 -296 101 -332 105 -365 109 -408 103 -441 102 -480 108 -512 107 -549 105 -587 106 -630V-668L105 -702L138 -705L179 -699L206 -702L226 -664L246 -633L263 -604L284 -570L305 -534L325 -506L349 -476L363 -443L387 -404L409 -378L428 -340L449 -305L467 -278V-319L470 -354L468 -391L467 -429L462 -468L468 -508L465 -544V-583L469 -622L468 -664L471 -696L506 -697L552 -698L593 -697L595 -660L592 -629L593 -590L592 -553L596 -516L591 -476L596 -442L591 -403L597 -373L596 -328L594 -295L590 -261L591 -225L592 -187L594 -144V-113L595 -75L592 -38L594 5L557 2L528 -5L494 5L471 -34L454 -63L428 -102L416 -130L391 -161L375 -191L355 -228L331 -256L316 -290L294 -325L269 -353L256 -386L238 -420Z"/><path d="M1019 -405 985 -404 947 -411 907 -405 863 -402 826 -405 787 -401 750 -410 749 -434 751 -467 747 -502 788 -505 819 -507 859 -501 891 -506 930 -499 968 -505 1006 -509 1043 -506 1080 -507 1110 -482 1142 -453 1133 -415 1135 -382 1140 -339 1136 -297 1139 -266 1138 -224 1141 -185 1136 -154 1143 -114 1134 -74 1137 -37V-4L1105 2H1061L1029 4L991 0H951L915 2L886 -4L846 -2L813 5L782 -27L751 -51L743 -86L750 -126L744 -164L748 -207L744 -242L743 -275L777 -310L811 -331H842L878 -335L918 -334L951 -330L989 -332H1021L1023 -369L1021 -402ZM1025 -235 984 -236H942L900 -230L863 -238V-196L865 -167L858 -135V-103L899 -96L941 -93L987 -102L1020 -97L1019 -137L1020 -168L1027 -196L1026 -231Z"/><path d="M1364 2 1330 -24 1303 -54 1302 -84 1301 -126V-159L1297 -202L1298 -239L1301 -273L1299 -303L1300 -340L1298 -375L1297 -414L1300 -455L1330 -474L1362 -504L1395 -503L1428 -506L1469 -508L1504 -505L1532 -508L1566 -504H1602L1643 -500L1669 -478L1699 -454L1700 -418L1702 -377L1705 -343L1702 -310L1698 -265L1702 -231L1698 -193L1706 -161L1702 -126L1699 -87L1702 -55L1674 -26L1639 -4L1608 1L1568 4L1540 -1L1497 -3L1469 -2L1432 4L1394 -1L1363 1ZM1418 -98H1450H1480L1522 -95L1554 -102L1588 -94L1587 -139L1583 -171L1590 -216V-252L1586 -288L1590 -331L1588 -370L1591 -402L1558 -411L1522 -403L1479 -401H1447L1418 -404L1416 -371L1410 -326L1415 -287L1409 -253L1414 -217L1410 -173L1415 -135L1410 -101Z"/></svg></div><h3>Contorno</h3><p>A borda ganha falhas irregulares, sempre as mesmas para a mesma letra.</p></li><li><div class="q"><svg viewBox="-30 -960 1840 1290" role="img" aria-label="A palavra nao com gotas embaixo" fill="currentColor"><g fill="var(--primary-ui)"><path d="M238 -426 233 -387V-350L230 -307L237 -265L235 -227L236 -189L230 -150L237 -112L233 -78L229 -43L234 2L192 -1L173 -2Q152 12 148 53L153 157Q157 182 149 194Q141 206 130 206Q118 206 110 194Q102 182 106 157L111 53Q106 -3 68 -9L94 -41H102L105 -77L110 -111L101 -146L105 -185L108 -218L104 -260L105 -296L101 -332L106 -365L109 -408L103 -441L102 -480L108 -512L107 -549L106 -587L107 -630L106 -668L105 -702L138 -705L179 -699L206 -702L226 -664L246 -633L264 -604L284 -570L306 -534L325 -506L349 -476L363 -443L387 -404L410 -378L428 -340L449 -305L468 -278V-319L470 -354L468 -391L467 -429L463 -468L469 -508L465 -544L466 -583L469 -622V-664L471 -696L506 -697L552 -698L594 -697L596 -660L592 -629L593 -590V-553L596 -516L592 -476L596 -442L591 -403L598 -373L597 -328L594 -295L590 -261L592 -225V-187L595 -144L594 -113L595 -75L593 -38L594 5L570 3Q556 18 554 51L558 150Q561 171 554 182Q548 192 538 192Q528 192 521 182Q514 171 517 150L522 51Q519 17 504 2L495 5L487 -8Q485 -9 484 -9L485 -11L471 -34L454 -63L428 -102L417 -130L392 -161L376 -191L356 -228L331 -256L317 -290L295 -325L270 -353L256 -386L239 -420Z"/><path d="M1020 -405 986 -404 947 -411 907 -405 864 -402 826 -405 788 -401 750 -410V-434L751 -467L748 -502L789 -505L819 -507L860 -501L892 -506L931 -499L968 -505L1006 -509L1043 -506L1081 -507L1110 -482L1142 -453L1133 -415L1135 -382L1140 -339L1137 -297L1140 -266L1138 -224L1141 -185L1136 -154L1143 -114L1134 -74L1137 -39H1138L1160 -7Q1128 -1 1123 77L1128 222Q1131 242 1124 252Q1118 263 1108 263Q1098 263 1092 252Q1085 242 1088 222L1092 77Q1089 21 1071 2H1061L1029 4L1013 2Q1005 8 1002 16L1007 47Q1010 66 1004 76Q997 86 988 86Q979 86 972 76Q966 66 969 47L973 16Q971 6 958 0H951L915 2L909 1Q899 9 897 21L902 68Q905 91 898 102Q891 113 880 113Q869 113 862 102Q854 91 858 68L863 21Q860 6 846 -2L814 5L782 -27L751 -51L743 -86L750 -126L744 -164L749 -207L744 -242L743 -275L778 -310L812 -331H842L879 -335L918 -334L951 -330L990 -332H1021L1023 -369L1021 -402ZM1025 -235 985 -236H942L901 -230L864 -238V-196L865 -167L859 -135V-103L900 -96L941 -93L987 -102L1020 -97L1019 -137L1020 -168L1027 -196V-231Z"/><path d="M1364 2 1330 -24 1304 -54 1303 -84 1302 -126 1301 -159 1297 -202 1299 -239 1302 -273 1299 -303 1301 -340 1298 -375 1297 -414 1301 -455 1331 -474 1363 -504 1395 -503 1429 -506 1470 -508 1505 -505 1533 -508 1566 -504H1602L1644 -500L1669 -478L1700 -454L1701 -418L1703 -377L1705 -343L1703 -310L1699 -265L1703 -231L1699 -193L1707 -161L1702 -126L1699 -87L1703 -55L1674 -26L1639 -4L1609 1L1586 3Q1573 10 1570 23L1576 67Q1580 92 1572 104Q1563 117 1551 117Q1539 117 1531 104Q1523 92 1527 67L1532 23Q1528 5 1503 -3H1501Q1485 4 1482 19L1486 57Q1489 77 1483 87Q1477 97 1468 97Q1458 97 1452 87Q1445 77 1448 57L1452 19Q1450 9 1442 2L1433 4L1394 -1L1364 1ZM1419 -98H1450H1481L1523 -95L1555 -102L1588 -94L1587 -139L1584 -171L1591 -216V-252L1587 -288L1591 -331L1589 -370L1591 -402L1558 -411L1523 -403L1479 -401H1448L1419 -404L1417 -371L1411 -326L1416 -287L1410 -253L1415 -217L1411 -173L1416 -135L1411 -101Z"/></g><path d="M238 -426 233 -387 232 -350 230 -307 236 -265 235 -227 236 -189 229 -150 236 -112 233 -78 228 -43 234 2 192 -1 145 -4 110 1 101 -36 104 -77 110 -111 101 -146 105 -185 108 -218 104 -260 105 -296 101 -332 105 -365 109 -408 103 -441 102 -480 108 -512 107 -549 105 -587 106 -630V-668L105 -702L138 -705L179 -699L206 -702L226 -664L246 -633L263 -604L284 -570L305 -534L325 -506L349 -476L363 -443L387 -404L409 -378L428 -340L449 -305L467 -278V-319L470 -354L468 -391L467 -429L462 -468L468 -508L465 -544V-583L469 -622L468 -664L471 -696L506 -697L552 -698L593 -697L595 -660L592 -629L593 -590L592 -553L596 -516L591 -476L596 -442L591 -403L597 -373L596 -328L594 -295L590 -261L591 -225L592 -187L594 -144V-113L595 -75L592 -38L594 5L557 2L528 -5L494 5L471 -34L454 -63L428 -102L416 -130L391 -161L375 -191L355 -228L331 -256L316 -290L294 -325L269 -353L256 -386L238 -420Z"/><path d="M1019 -405 985 -404 947 -411 907 -405 863 -402 826 -405 787 -401 750 -410 749 -434 751 -467 747 -502 788 -505 819 -507 859 -501 891 -506 930 -499 968 -505 1006 -509 1043 -506 1080 -507 1110 -482 1142 -453 1133 -415 1135 -382 1140 -339 1136 -297 1139 -266 1138 -224 1141 -185 1136 -154 1143 -114 1134 -74 1137 -37V-4L1105 2H1061L1029 4L991 0H951L915 2L886 -4L846 -2L813 5L782 -27L751 -51L743 -86L750 -126L744 -164L748 -207L744 -242L743 -275L777 -310L811 -331H842L878 -335L918 -334L951 -330L989 -332H1021L1023 -369L1021 -402ZM1025 -235 984 -236H942L900 -230L863 -238V-196L865 -167L858 -135V-103L899 -96L941 -93L987 -102L1020 -97L1019 -137L1020 -168L1027 -196L1026 -231Z"/><path d="M1364 2 1330 -24 1303 -54 1302 -84 1301 -126V-159L1297 -202L1298 -239L1301 -273L1299 -303L1300 -340L1298 -375L1297 -414L1300 -455L1330 -474L1362 -504L1395 -503L1428 -506L1469 -508L1504 -505L1532 -508L1566 -504H1602L1643 -500L1669 -478L1699 -454L1700 -418L1702 -377L1705 -343L1702 -310L1698 -265L1702 -231L1698 -193L1706 -161L1702 -126L1699 -87L1702 -55L1674 -26L1639 -4L1608 1L1568 4L1540 -1L1497 -3L1469 -2L1432 4L1394 -1L1363 1ZM1418 -98H1450H1480L1522 -95L1554 -102L1588 -94L1587 -139L1583 -171L1590 -216V-252L1586 -288L1590 -331L1588 -370L1591 -402L1558 -411L1522 -403L1479 -401H1447L1418 -404L1416 -371L1410 -326L1415 -287L1409 -253L1414 -217L1410 -173L1415 -135L1410 -101Z"/></svg></div><h3>Gotas</h3><p>O sangue escorre só de onde a borda de baixo é reta.</p></li><li><div class="q"><svg viewBox="-30 -960 1840 1290" role="img" aria-label="A palavra não, com o til" fill="currentColor"><g fill="var(--primary-ui)"><path d="M238 -426 233 -387V-350L230 -307L237 -265L235 -227L236 -189L230 -150L237 -112L233 -78L229 -43L234 2L192 -1L173 -2Q152 12 148 53L153 157Q157 182 149 194Q141 206 130 206Q118 206 110 194Q102 182 106 157L111 53Q106 -3 68 -9L94 -41H102L105 -77L110 -111L101 -146L105 -185L108 -218L104 -260L105 -296L101 -332L106 -365L109 -408L103 -441L102 -480L108 -512L107 -549L106 -587L107 -630L106 -668L105 -702L138 -705L179 -699L206 -702L226 -664L246 -633L264 -604L284 -570L306 -534L325 -506L349 -476L363 -443L387 -404L410 -378L428 -340L449 -305L468 -278V-319L470 -354L468 -391L467 -429L463 -468L469 -508L465 -544L466 -583L469 -622V-664L471 -696L506 -697L552 -698L594 -697L596 -660L592 -629L593 -590V-553L596 -516L592 -476L596 -442L591 -403L598 -373L597 -328L594 -295L590 -261L592 -225V-187L595 -144L594 -113L595 -75L593 -38L594 5L570 3Q556 18 554 51L558 150Q561 171 554 182Q548 192 538 192Q528 192 521 182Q514 171 517 150L522 51Q519 17 504 2L495 5L487 -8Q485 -9 484 -9L485 -11L471 -34L454 -63L428 -102L417 -130L392 -161L376 -191L356 -228L331 -256L317 -290L295 -325L270 -353L256 -386L239 -420Z"/><path d="M1020 -405 986 -404 948 -411 908 -405 864 -402 826 -405 788 -401 750 -410V-434L752 -467L748 -502L789 -505L820 -507L860 -501L892 -506L931 -499L968 -505L1006 -509L1044 -506L1081 -507L1111 -482L1143 -453L1134 -415L1135 -382L1141 -339L1137 -297L1140 -266L1138 -224L1141 -185L1137 -154L1143 -114L1135 -74L1138 -39L1160 -7Q1128 -1 1124 77L1128 222Q1131 242 1124 252Q1118 263 1108 263Q1098 263 1092 252Q1085 242 1088 222L1093 77Q1089 21 1071 2H1062L1029 4L1014 2Q1005 8 1003 16L1007 47Q1010 66 1004 76Q997 86 988 86Q979 86 972 76Q966 66 969 47L973 16Q971 6 958 0H951L916 2L910 1Q899 9 897 21L902 68Q905 91 898 102Q891 113 880 113Q869 113 862 102Q855 91 858 68L863 21Q860 6 846 -2L814 5L782 -27L751 -51L743 -86L750 -126L745 -164L749 -207L744 -242L743 -275L778 -310L812 -331H843L879 -335L919 -334L952 -330L990 -332H1021L1023 -369L1021 -402ZM868 -660 869 -624 867 -594V-559L835 -562L797 -565L793 -588L798 -624L792 -657L793 -692L823 -714L866 -723L906 -724L938 -701L966 -678L978 -640L1012 -625L1014 -623L1022 -620L1024 -655L1018 -685L1024 -722L1060 -721L1091 -719L1095 -688L1089 -654L1087 -628L1088 -589L1063 -572L1026 -563L984 -560L954 -576L916 -597L906 -644L874 -660H873ZM1026 -235 985 -236H942L901 -230L864 -238V-196L865 -167L859 -135V-103L900 -96L942 -93L987 -102L1021 -97L1020 -137L1021 -168L1027 -196V-231Z"/><path d="M1364 2 1330 -24 1304 -54 1303 -84 1302 -126 1301 -159 1297 -202 1299 -239 1302 -273 1299 -303 1301 -340 1298 -375 1297 -414 1301 -455 1331 -474 1363 -504 1395 -503 1429 -506 1470 -508 1505 -505 1533 -508 1566 -504H1602L1644 -500L1669 -478L1700 -454L1701 -418L1703 -377L1705 -343L1703 -310L1699 -265L1703 -231L1699 -193L1707 -161L1702 -126L1699 -87L1703 -55L1674 -26L1639 -4L1609 1L1586 3Q1573 10 1570 23L1576 67Q1580 92 1572 104Q1563 117 1551 117Q1539 117 1531 104Q1523 92 1527 67L1532 23Q1528 5 1503 -3H1501Q1485 4 1482 19L1486 57Q1489 77 1483 87Q1477 97 1468 97Q1458 97 1452 87Q1445 77 1448 57L1452 19Q1450 9 1442 2L1433 4L1394 -1L1364 1ZM1419 -98H1450H1481L1523 -95L1555 -102L1588 -94L1587 -139L1584 -171L1591 -216V-252L1587 -288L1591 -331L1589 -370L1591 -402L1558 -411L1523 -403L1479 -401H1448L1419 -404L1417 -371L1411 -326L1416 -287L1410 -253L1415 -217L1411 -173L1416 -135L1411 -101Z"/></g><path d="M238 -426 233 -387V-350L230 -307L237 -265L235 -227L236 -189L230 -150L237 -112L233 -78L229 -43L234 2L192 -1L173 -2Q152 12 148 53L153 157Q157 182 149 194Q141 206 130 206Q118 206 110 194Q102 182 106 157L111 53Q106 -3 68 -9L94 -41H102L105 -77L110 -111L101 -146L105 -185L108 -218L104 -260L105 -296L101 -332L106 -365L109 -408L103 -441L102 -480L108 -512L107 -549L106 -587L107 -630L106 -668L105 -702L138 -705L179 -699L206 -702L226 -664L246 -633L264 -604L284 -570L306 -534L325 -506L349 -476L363 -443L387 -404L410 -378L428 -340L449 -305L468 -278V-319L470 -354L468 -391L467 -429L463 -468L469 -508L465 -544L466 -583L469 -622V-664L471 -696L506 -697L552 -698L594 -697L596 -660L592 -629L593 -590V-553L596 -516L592 -476L596 -442L591 -403L598 -373L597 -328L594 -295L590 -261L592 -225V-187L595 -144L594 -113L595 -75L593 -38L594 5L570 3Q556 18 554 51L558 150Q561 171 554 182Q548 192 538 192Q528 192 521 182Q514 171 517 150L522 51Q519 17 504 2L495 5L487 -8Q485 -9 484 -9L485 -11L471 -34L454 -63L428 -102L417 -130L392 -161L376 -191L356 -228L331 -256L317 -290L295 -325L270 -353L256 -386L239 -420Z"/><path d="M1020 -405 986 -404 947 -411 907 -405 864 -402 826 -405 788 -401 750 -410V-434L751 -467L748 -502L789 -505L819 -507L860 -501L892 -506L931 -499L968 -505L1006 -509L1043 -506L1081 -507L1110 -482L1142 -453L1133 -415L1135 -382L1140 -339L1137 -297L1140 -266L1138 -224L1141 -185L1136 -154L1143 -114L1134 -74L1137 -39H1138L1160 -7Q1128 -1 1123 77L1128 222Q1131 242 1124 252Q1118 263 1108 263Q1098 263 1092 252Q1085 242 1088 222L1092 77Q1089 21 1071 2H1061L1029 4L1013 2Q1005 8 1002 16L1007 47Q1010 66 1004 76Q997 86 988 86Q979 86 972 76Q966 66 969 47L973 16Q971 6 958 0H951L915 2L909 1Q899 9 897 21L902 68Q905 91 898 102Q891 113 880 113Q869 113 862 102Q854 91 858 68L863 21Q860 6 846 -2L814 5L782 -27L751 -51L743 -86L750 -126L744 -164L749 -207L744 -242L743 -275L778 -310L812 -331H842L879 -335L918 -334L951 -330L990 -332H1021L1023 -369L1021 -402ZM1025 -235 985 -236H942L901 -230L864 -238V-196L865 -167L859 -135V-103L900 -96L941 -93L987 -102L1020 -97L1019 -137L1020 -168L1027 -196V-231Z"/><path d="M1364 2 1330 -24 1304 -54 1303 -84 1302 -126 1301 -159 1297 -202 1299 -239 1302 -273 1299 -303 1301 -340 1298 -375 1297 -414 1301 -455 1331 -474 1363 -504 1395 -503 1429 -506 1470 -508 1505 -505 1533 -508 1566 -504H1602L1644 -500L1669 -478L1700 -454L1701 -418L1703 -377L1705 -343L1703 -310L1699 -265L1703 -231L1699 -193L1707 -161L1702 -126L1699 -87L1703 -55L1674 -26L1639 -4L1609 1L1586 3Q1573 10 1570 23L1576 67Q1580 92 1572 104Q1563 117 1551 117Q1539 117 1531 104Q1523 92 1527 67L1532 23Q1528 5 1503 -3H1501Q1485 4 1482 19L1486 57Q1489 77 1483 87Q1477 97 1468 97Q1458 97 1452 87Q1445 77 1448 57L1452 19Q1450 9 1442 2L1433 4L1394 -1L1364 1ZM1419 -98H1450H1481L1523 -95L1555 -102L1588 -94L1587 -139L1584 -171L1591 -216V-252L1587 -288L1591 -331L1589 -370L1591 -402L1558 -411L1523 -403L1479 -401H1448L1419 -404L1417 -371L1411 -326L1416 -287L1410 -253L1415 -217L1411 -173L1416 -135L1411 -101Z"/></svg></div><h3>Acento</h3><p>O til é montado sobre a letra. O script faz o mesmo com os outros acentos do português.</p></li><li><div class="q"><svg viewBox="-30 -960 1840 1290" role="img" aria-label="A palavra não com as divisas entre as letras" fill="currentColor"><path d="M238 -426 233 -387V-350L230 -307L237 -265L235 -227L236 -189L230 -150L237 -112L233 -78L229 -43L234 2L192 -1L173 -2Q152 12 148 53L153 157Q157 182 149 194Q141 206 130 206Q118 206 110 194Q102 182 106 157L111 53Q106 -3 68 -9L94 -41H102L105 -77L110 -111L101 -146L105 -185L108 -218L104 -260L105 -296L101 -332L106 -365L109 -408L103 -441L102 -480L108 -512L107 -549L106 -587L107 -630L106 -668L105 -702L138 -705L179 -699L206 -702L226 -664L246 -633L264 -604L284 -570L306 -534L325 -506L349 -476L363 -443L387 -404L410 -378L428 -340L449 -305L468 -278V-319L470 -354L468 -391L467 -429L463 -468L469 -508L465 -544L466 -583L469 -622V-664L471 -696L506 -697L552 -698L594 -697L596 -660L592 -629L593 -590V-553L596 -516L592 -476L596 -442L591 -403L598 -373L597 -328L594 -295L590 -261L592 -225V-187L595 -144L594 -113L595 -75L593 -38L594 5L570 3Q556 18 554 51L558 150Q561 171 554 182Q548 192 538 192Q528 192 521 182Q514 171 517 150L522 51Q519 17 504 2L495 5L487 -8Q485 -9 484 -9L485 -11L471 -34L454 -63L428 -102L417 -130L392 -161L376 -191L356 -228L331 -256L317 -290L295 -325L270 -353L256 -386L239 -420Z"/><path d="M1020 -405 986 -404 948 -411 908 -405 864 -402 826 -405 788 -401 750 -410V-434L752 -467L748 -502L789 -505L820 -507L860 -501L892 -506L931 -499L968 -505L1006 -509L1044 -506L1081 -507L1111 -482L1143 -453L1134 -415L1135 -382L1141 -339L1137 -297L1140 -266L1138 -224L1141 -185L1137 -154L1143 -114L1135 -74L1138 -39L1160 -7Q1128 -1 1124 77L1128 222Q1131 242 1124 252Q1118 263 1108 263Q1098 263 1092 252Q1085 242 1088 222L1093 77Q1089 21 1071 2H1062L1029 4L1014 2Q1005 8 1003 16L1007 47Q1010 66 1004 76Q997 86 988 86Q979 86 972 76Q966 66 969 47L973 16Q971 6 958 0H951L916 2L910 1Q899 9 897 21L902 68Q905 91 898 102Q891 113 880 113Q869 113 862 102Q855 91 858 68L863 21Q860 6 846 -2L814 5L782 -27L751 -51L743 -86L750 -126L745 -164L749 -207L744 -242L743 -275L778 -310L812 -331H843L879 -335L919 -334L952 -330L990 -332H1021L1023 -369L1021 -402ZM868 -660 869 -624 867 -594V-559L835 -562L797 -565L793 -588L798 -624L792 -657L793 -692L823 -714L866 -723L906 -724L938 -701L966 -678L978 -640L1012 -625L1014 -623L1022 -620L1024 -655L1018 -685L1024 -722L1060 -721L1091 -719L1095 -688L1089 -654L1087 -628L1088 -589L1063 -572L1026 -563L984 -560L954 -576L916 -597L906 -644L874 -660H873ZM1026 -235 985 -236H942L901 -230L864 -238V-196L865 -167L859 -135V-103L900 -96L942 -93L987 -102L1021 -97L1020 -137L1021 -168L1027 -196V-231Z"/><path d="M1364 2 1330 -24 1304 -54 1303 -84 1302 -126 1301 -159 1297 -202 1299 -239 1302 -273 1299 -303 1301 -340 1298 -375 1297 -414 1301 -455 1331 -474 1363 -504 1395 -503 1429 -506 1470 -508 1505 -505 1533 -508 1566 -504H1602L1644 -500L1669 -478L1700 -454L1701 -418L1703 -377L1705 -343L1703 -310L1699 -265L1703 -231L1699 -193L1707 -161L1702 -126L1699 -87L1703 -55L1674 -26L1639 -4L1609 1L1586 3Q1573 10 1570 23L1576 67Q1580 92 1572 104Q1563 117 1551 117Q1539 117 1531 104Q1523 92 1527 67L1532 23Q1528 5 1503 -3H1501Q1485 4 1482 19L1486 57Q1489 77 1483 87Q1477 97 1468 97Q1458 97 1452 87Q1445 77 1448 57L1452 19Q1450 9 1442 2L1433 4L1394 -1L1364 1ZM1419 -98H1450H1481L1523 -95L1555 -102L1588 -94L1587 -139L1584 -171L1591 -216V-252L1587 -288L1591 -331L1589 -370L1591 -402L1558 -411L1523 -403L1479 -401H1448L1419 -404L1417 -371L1411 -326L1416 -287L1410 -253L1415 -217L1411 -173L1416 -135L1411 -101Z"/><path d="M0 -760V120" stroke="var(--primary-ui)" stroke-width="10" stroke-dasharray="34 22"/><path d="M682 -760V120" stroke="var(--primary-ui)" stroke-width="10" stroke-dasharray="34 22"/><path d="M1224 -760V120" stroke="var(--primary-ui)" stroke-width="10" stroke-dasharray="34 22"/><path d="M1780 -760V120" stroke="var(--primary-ui)" stroke-width="10" stroke-dasharray="34 22"/></svg></div><h3>Espaço</h3><p>Cada lado recebe a folga que a forma pede, e pares soltos, como AV, são aproximados.</p></li></ol>
+ <div class="ficha"><div><h3>A ficha da Calafrio</h3><p class="alfa" aria-hidden="true">ABCDEFGHIJKLM NOPQRSTUVWXYZ abcdefghijklm nopqrstuvwxyz 0123456789 ÁÂÃÀ ÉÊ Í ÓÔÕ Ú Ç !?&amp;</p></div>
+ <dl><div><dt>Gênero</dt><dd>Terror</dd></div><div><dt>Pedido</dt><dd><q>Cria uma fonte de terror, escorrendo, para o título do meu jogo</q></dd></div><div><dt>Caracteres</dt><dd>167, com todos os acentos do português</dd></div><div><dt>Pares aproximados</dt><dd>10</dd></div><div><dt>Algarismos</dt><dd>mesma largura, o contador não treme</dd></div><div><dt>Menor tamanho em tela de 1080p</dt><dd>21 px no PC e 30 px na TV</dd></div><div><dt>Altura de linha</dt><dd>1,44, para Á e Ç não se tocarem</dd></div><div><dt>Arquivo</dt><dd>TTF, 48 KB</dd></div><div><dt>Serve para</dt><dd>título e texto curto</dd></div><div><dt>Licença</dt><dd>aberta (OFL)</dd></div></dl></div>
+ <h3 class="rec">A receita</h3>
+ <p>O agente monta este comando por você. Com ele, a mesma fonte sai igual de novo; mudando um número, sai outra.</p>
+ <div class="cmd"><code>fontmaker.py strokes --name Calafrio --weight 128 --width .8 --corner sharp --contrast .85 --space 1.15 --rough 3 --drip 6</code><button type="button">Copiar</button></div>
+</div></section>
+
+<section id="skills"><div class="w">
+ <h2>Como usar cada skill</h2>
+ <p>Escreva o pedido como está abaixo, com as suas palavras. O agente escolhe a skill sozinho; se ele não chamar, comece a frase com o nome dela, como /font-maker.</p>
+ <dl class="usos">
+  <div><dt>color-palette</dt><dd><p><q>Quero uma paleta calma que combine com #6b2d5c</q></p><p><strong>Ela faz:</strong> Lê as cores que o projeto já tem, procura nos dois livros e escolhe 3 combinações diferentes entre si.</p><p><strong>Você recebe:</strong> As 3 opções desenhadas, uma recomendação e o número da combinação anotado no projeto.</p></dd></div>
+  <div><dt>color-game</dt><dd><p><q>Aplica a 194 no jogo, em cena noturna</q></p><p><strong>Ela faz:</strong> Decide qual cor é do cenário, do jogador, do inimigo e do que se coleta, e calcula luz, sombra e neblina.</p><p><strong>Você recebe:</strong> Paleta para Unity, Unreal, Krita e Aseprite, e uma cena de prova.</p></dd></div>
+  <div><dt>color-site</dt><dd><p><q>Faz o tema escuro com a cor da minha marca</q></p><p><strong>Ela faz:</strong> Mantém a sua cor exata, monta os dois temas e mede o contraste de cada texto.</p><p><strong>Você recebe:</strong> CSS e tema do Tailwind, claro e escuro, sem nenhum texto reprovado.</p></dd></div>
+  <div><dt>color-check</dt><dd><p><q>Dá para distinguir o inimigo da sucata nesta imagem?</q></p><p><strong>Ela faz:</strong> Mede as cores na imagem da tela e simula três tipos de daltonismo.</p><p><strong>Você recebe:</strong> Os pares que se confundem, o número de cada um e o menor ajuste que resolve.</p></dd></div>
+  <div><dt>typography</dt><dd><p><q>Que fonte usar no jogo? Vai rodar no Steam Deck</q></p><p><strong>Ela faz:</strong> Mostra 3 pares lado a lado, confere acento e licença e converte o tamanho mínimo de cada tela.</p><p><strong>Você recebe:</strong> Tamanhos para título, texto, legenda e números, os arquivos e os créditos.</p></dd></div>
+  <div><dt>font-maker</dt><dd><p><q>Cria uma fonte de terror para o título do jogo</q></p><p><strong>Ela faz:</strong> Escolhe o ponto de partida pelo gênero, muda as letras do título, desenha e olha o resultado antes de entregar.</p><p><strong>Você recebe:</strong> Um arquivo TTF seu, com todos os acentos, e a página de prova.</p></dd></div>
+ </dl>
+</div></section>
+</main>
+
+<footer class="fim"><div class="w">
+ <h2>O que ainda não foi testado</h2>
+ <ul><li>Os arquivos para Unity, Unreal, Krita e Aseprite não foram abertos dentro desses programas.</li><li>A simulação de daltonismo não substitui um teste com pessoas daltônicas.</li><li>A leitura da foto da sua letra só foi testada com uma foto simulada.</li><li>Clima de cor e par de fontes são sugestões de gosto. A decisão é sua.</li></ul>
+ <p>Esta página foi feita com as skills: as cores, os tamanhos e a fonte dos títulos saíram dos scripts. Combinações de Sanzo Wada; os dados e as licenças estão no <a href="https://github.com/SawCunha/color-and-type#créditos">repositório</a>. Fontes com licença aberta, <a href="https://github.com/SawCunha/color-and-type/tree/main/docs/fonts">junto dos arquivos</a>.</p>
+</div></footer>
+<p class="oculto" role="status" id="aviso"></p>
+
+<script>
+const D={"cartoes":[{"n":"v2-32","origem":"junho","cores":[["Pale King's Blue","#a7d4e4","#111111"],["Khaki","#bc892b","#111111"],["Dull Violet Black","#0c1d43","#ffffff"]],"claro":{"background":"#ecfaff","surface":"#d9f2fa","surface-raised":"#f7fdff","surface-overlay":"#ffffff","shadow":"#232e42","text":"#151f32","text-muted":"#5c667b","border":"#7d8799","primary":"#bc892b","on-primary":"#0b0f18","primary-text":"#875f08","primary-ui":"#b2801e","primary-soft":"#bc892b","on-primary-soft":"#0b0f18","secondary":"#0c1d43","on-secondary":"#ffffff","secondary-text":"#0c1d43","secondary-ui":"#0c1d43","accent":"#a7d4e4","on-accent":"#0b0f18","accent-text":"#416b79","accent-ui":"#648f9e"},"escuro":{"background":"#0c111d","surface":"#171e2c","surface-raised":"#222b3d","surface-overlay":"#2d384d","shadow":"#00010b","text":"#ddeff5","text-muted":"#acb8cf","border":"#60697a","primary":"#bc892b","on-primary":"#0b0f18","primary-text":"#bf8c2f","primary-ui":"#bc892b","primary-soft":"#be975a","on-primary-soft":"#0b0f18","secondary":"#0c1d43","on-secondary":"#ffffff","secondary-text":"#7e96c5","secondary-ui":"#536995","accent":"#a7d4e4","on-accent":"#0b0f18","accent-text":"#a7d4e4","accent-ui":"#a7d4e4"}},{"n":"v2-131","origem":"roupas e acessórios","cores":[["Yellow Ocher","#e2b540","#111111"],["Grenadine Pink","#f48067","#111111"],["Olympic Blue","#5a82b3","#111111"],["Black","#111314","#ffffff"]],"claro":{"background":"#fbf6eb","surface":"#f5ecd8","surface-raised":"#fefcf6","surface-overlay":"#ffffff","shadow":"#2c2e2f","text":"#1d2021","text-muted":"#646668","border":"#848788","primary":"#f48067","on-primary":"#061116","primary-text":"#af422b","primary-ui":"#d5644c","primary-soft":"#f48067","on-primary-soft":"#061116","secondary":"#e2b540","on-secondary":"#061116","secondary-text":"#816200","secondary-ui":"#a78110","accent":"#5a82b3","on-accent":"#061116","accent-text":"#406797","accent-ui":"#5a82b3","extra-1":"#111314","on-extra-1":"#ffffff"},"escuro":{"background":"#101213","surface":"#1c1e1f","surface-raised":"#292c2d","surface-overlay":"#363839","shadow":"#010202","text":"#f1ebdc","text-muted":"#b2b5b6","border":"#676a6b","primary":"#f48067","on-primary":"#061116","primary-text":"#f48067","primary-ui":"#f48067","primary-soft":"#e38c78","on-primary-soft":"#061116","secondary":"#e2b540","on-secondary":"#061116","secondary-text":"#e2b540","secondary-ui":"#e2b540","accent":"#5a82b3","on-accent":"#061116","accent-text":"#6e97ca","accent-ui":"#5a82b3","extra-1":"#111314","on-extra-1":"#ffffff"}},{"n":"145","origem":"volume 1","cores":[["Citron Yellow","#b2b73e","#111111"],["Brown","#7c4226","#ffffff"],["Dull Violet Black","#1e0e3f","#ffffff"]],"claro":{"background":"#fff4f0","surface":"#fee8de","surface-raised":"#fffbf9","surface-overlay":"#ffffff","shadow":"#2e2a40","text":"#201b31","text-muted":"#666279","border":"#878397","primary":"#b2b73e","on-primary":"#100e17","primary-text":"#676901","primary-ui":"#878b12","primary-soft":"#b2b73e","on-primary-soft":"#100e17","secondary":"#7c4226","on-secondary":"#ffffff","secondary-text":"#7c4226","secondary-ui":"#7c4226","accent":"#1e0e3f","on-accent":"#ffffff","accent-text":"#1e0e3f","accent-ui":"#1e0e3f"},"escuro":{"background":"#120f1c","surface":"#1e1b2b","surface-raised":"#2c283b","surface-overlay":"#38344b","shadow":"#02000a","text":"#f7e7e0","text-muted":"#b5b1c9","border":"#696679","primary":"#b2b73e","on-primary":"#100e17","primary-text":"#b2b73e","primary-ui":"#b2b73e","primary-soft":"#b1b663","on-primary-soft":"#100e17","secondary":"#7c4226","on-secondary":"#ffffff","secondary-text":"#c58568","secondary-ui":"#95593c","accent":"#1e0e3f","on-accent":"#ffffff","accent-text":"#978cc7","accent-ui":"#6e629b"}},{"n":"v2-186","origem":"livros e cartazes","cores":[["Grenadine Pink","#f48067","#111111"],["Light Glaucous Blue","#a5c8d1","#111111"],["Black","#111314","#ffffff"]],"claro":{"background":"#ebfafe","surface":"#d9f2f9","surface-raised":"#f6fdff","surface-overlay":"#ffffff","shadow":"#2c2e2f","text":"#1d2021","text-muted":"#646668","border":"#848788","primary":"#f48067","on-primary":"#061116","primary-text":"#af422b","primary-ui":"#d8674f","primary-soft":"#f48067","on-primary-soft":"#061116","secondary":"#a5c8d1","on-secondary":"#061116","secondary-text":"#4c6c74","secondary-ui":"#6b8d95","accent":"#111314","on-accent":"#ffffff","accent-text":"#111314","accent-ui":"#111314"},"escuro":{"background":"#101213","surface":"#1c1e1f","surface-raised":"#292c2d","surface-overlay":"#363839","shadow":"#010202","text":"#ddeff4","text-muted":"#b2b5b6","border":"#676a6b","primary":"#f48067","on-primary":"#061116","primary-text":"#f48067","primary-ui":"#f48067","primary-soft":"#e38c78","on-primary-soft":"#061116","secondary":"#a5c8d1","on-secondary":"#061116","secondary-text":"#a5c8d1","secondary-ui":"#a5c8d1","accent":"#111314","on-accent":"#ffffff","accent-text":"#919495","accent-ui":"#686b6c"}}],"tipos":[{"nome":"Faixa com Hanken Grotesk","v":{"font-title":"'Faixa', 'Faixa Fallback', sans-serif","font-text":"'Hanken Grotesk', 'Hanken Grotesk Fallback', sans-serif","text-caption":"0.8rem","leading-caption":"1.45","text-body":"clamp(1rem, 0.9755rem + 0.109vw, 1.062rem)","leading-body":"1.5","text-lead":"clamp(1.25rem, 1.199rem + 0.228vw, 1.381rem)","leading-lead":"1.45","text-h3":"clamp(1.562rem, 1.471rem + 0.405vw, 1.796rem)","leading-h3":"1.22","text-h2":"clamp(1.953rem, 1.804rem + 0.663vw, 2.334rem)","leading-h2":"1.22","text-h1":"clamp(2.441rem, 2.209rem + 1.03vw, 3.035rem)","leading-h1":"1.22","text-display":"clamp(3.052rem, 2.702rem + 1.55vw, 3.945rem)","leading-display":"1.22","weight-title":"400","weight-text":"400","weight-strong":"700","measure":"56ch"}},{"nome":"Young Serif com Nunito","v":{"font-title":"'Young Serif', 'Young Serif Fallback', serif","font-text":"'Nunito', 'Nunito Fallback', sans-serif","text-caption":"0.8rem","leading-caption":"1.45","text-body":"clamp(1rem, 0.9755rem + 0.109vw, 1.062rem)","leading-body":"1.5","text-lead":"clamp(1.25rem, 1.199rem + 0.228vw, 1.381rem)","leading-lead":"1.45","text-h3":"clamp(1.562rem, 1.471rem + 0.405vw, 1.796rem)","leading-h3":"1.28","text-h2":"clamp(1.953rem, 1.804rem + 0.663vw, 2.334rem)","leading-h2":"1.28","text-h1":"clamp(2.441rem, 2.209rem + 1.03vw, 3.035rem)","leading-h1":"1.28","text-display":"clamp(3.052rem, 2.702rem + 1.55vw, 3.945rem)","leading-display":"1.28","weight-title":"400","weight-text":"400","weight-strong":"700","measure":"50ch"}},{"nome":"Blocos com Figtree","v":{"font-title":"'Blocos', 'Blocos Fallback', sans-serif","font-text":"'Figtree', 'Figtree Fallback', sans-serif","text-caption":"0.8rem","leading-caption":"1.45","text-body":"clamp(1rem, 0.9755rem + 0.109vw, 1.062rem)","leading-body":"1.5","text-lead":"clamp(1.25rem, 1.199rem + 0.228vw, 1.381rem)","leading-lead":"1.45","text-h3":"clamp(1.562rem, 1.471rem + 0.405vw, 1.796rem)","leading-h3":"1.1","text-h2":"clamp(1.953rem, 1.804rem + 0.663vw, 2.334rem)","leading-h2":"1.1","text-h1":"clamp(2.441rem, 2.209rem + 1.03vw, 3.035rem)","leading-h1":"1.1","text-display":"clamp(3.052rem, 2.702rem + 1.55vw, 3.945rem)","leading-display":"1.1","weight-title":"400","weight-text":"400","weight-strong":"700","measure":"48ch"}}],"cenas":[{"nome":"No chute","vistas":{"normal":{"tons":{"scene":["#0a0f0d","#1d2622","#33413a","#4c5952","#6b7570"],"player":["#0e250d","#254e22","#3f7d3a","#5a8f55","#78a374"],"danger":["#3e0c07","#7b2118","#c0392b","#cc594a","#d97a6b"],"pickup":["#2a2404","#574c10","#8a7a1f","#998c45","#aba169"]},"pares":[[10,"jogador","sucata"],[17,"inimigo","sucata"],[20,"cenário","jogador"],[24,"cenário","sucata"],[25,"jogador","inimigo"],[26,"cenário","inimigo"]]},"protan":{"tons":{"scene":["#0f0e0d","#262522","#403f3a","#595752","#757370"],"player":["#26210b","#50471e","#807334","#928651","#a59b71"],"danger":["#1b1706","#3b3516","#615728","#776e48","#908869"],"pickup":["#292301","#544a05","#87770d","#98893e","#ab9e65"]},"pares":[[3,"jogador","sucata"],[10,"jogador","inimigo"],[11,"cenário","inimigo"],[12,"inimigo","sucata"],[20,"cenário","jogador"],[23,"cenário","sucata"]]},"deutan":{"tons":{"scene":["#0e0e0d","#242422","#3e3d3a","#565552","#737270"],"player":["#231f0f","#4a4425","#776d3f","#8a8058","#9f9676"],"danger":["#272205","#524914","#827525","#938647","#a79c69"],"pickup":["#2a2505","#574e14","#8b7c25","#9b8d48","#aea26b"]},"pares":[[3,"inimigo","sucata"],[4,"jogador","inimigo"],[6,"jogador","sucata"],[18,"cenário","jogador"],[22,"cenário","inimigo"],[25,"cenário","sucata"]]},"tritan":{"tons":{"scene":["#090f0e","#1b2625","#30413f","#4a5957","#697573"],"player":["#0b241f","#204c44","#387a6e","#558c81","#75a096"],"danger":["#45000b","#880020","#d30137","#df4356","#eb6b76"],"pickup":["#2e201e","#5f4640","#957069","#a4837c","#b49993"]},"pares":[[12,"jogador","sucata"],[18,"cenário","jogador"],[18,"inimigo","sucata"],[23,"cenário","sucata"],[29,"jogador","inimigo"],[31,"cenário","inimigo"]]},"gray":{"tons":{"scene":["#0e0e0e","#242424","#3e3e3e","#565656","#737373"],"player":["#202020","#454545","#6f6f6f","#828282","#989898"],"danger":["#1e1e1e","#414141","#6a6a6a","#7d7d7d","#949494"],"pickup":["#242424","#4c4c4c","#7a7a7a","#8b8b8b","#a0a0a0"]},"pares":[[2,"jogador","inimigo"],[4,"jogador","sucata"],[6,"inimigo","sucata"],[16,"cenário","inimigo"],[18,"cenário","jogador"],[22,"cenário","sucata"]]}}},{"nome":"Combinação 194","vistas":{"normal":{"tons":{"scene":["#150403","#23100c","#35201c","#4d3732","#6a514d"],"player":["#123676","#2860b4","#4f8fe6","#82b6fd","#c3dcff"],"danger":["#6b0112","#b30110","#fa2b00","#fd8780","#ffc4c4"],"pickup":["#88909b","#b4bfce","#e4f0ff","#e9f3ff","#f0f6fd"]},"pares":[[33,"jogador","sucata"],[36,"jogador","inimigo"],[41,"inimigo","sucata"],[42,"cenário","inimigo"],[42,"cenário","jogador"],[68,"cenário","sucata"]]},"protan":{"tons":{"scene":["#070603","#15130c","#25231c","#3c3a32","#56544d"],"player":["#093e78","#3368b7","#6896ea","#9abaff","#d0ddff"],"danger":["#282411","#4a410c","#736400","#a29a7f","#ceccc4"],"pickup":["#8c909c","#babfcf","#ebf0ff","#eff3ff","#f4f6fd"]},"pares":[[26,"cenário","inimigo"],[29,"jogador","inimigo"],[30,"jogador","sucata"],[45,"cenário","jogador"],[47,"inimigo","sucata"],[70,"cenário","sucata"]]},"deutan":{"tons":{"scene":["#0c0a03","#19170c","#2a271c","#413e32","#5c594d"],"player":["#003575","#0e5cb2","#5287e4","#8caefc","#cad7fe"],"danger":["#413a0d","#716400","#a49100","#bfb37e","#dcd7c3"],"pickup":["#8a8e9b","#b7bdce","#e8edff","#ecf1ff","#f2f5fd"]},"pares":[[28,"jogador","inimigo"],[34,"inimigo","sucata"],[34,"jogador","sucata"],[40,"cenário","inimigo"],[40,"cenário","jogador"],[68,"cenário","sucata"]]},"tritan":{"tons":{"scene":["#180204","#270d0f","#391d1f","#523436","#704e50"],"player":["#004650","#007481","#00a3af","#4ac6cf","#b3e3e7"],"danger":["#770009","#c6000d","#ff0028","#ff7686","#ffbec4"],"pickup":["#849293","#aec2c4","#def3f5","#e4f6f7","#edf8f8"]},"pares":[[31,"jogador","sucata"],[37,"jogador","inimigo"],[41,"cenário","jogador"],[42,"cenário","inimigo"],[42,"inimigo","sucata"],[68,"cenário","sucata"]]},"gray":{"tons":{"scene":["#080808","#151515","#252525","#3c3c3c","#575757"],"player":["#393939","#626262","#8e8e8e","#b3b3b3","#dadada"],"danger":["#323232","#575757","#818181","#a9a9a9","#d2d2d2"],"pickup":["#8f8f8f","#bebebe","#efefef","#f2f2f2","#f5f5f5"]},"pares":[[4,"jogador","inimigo"],[31,"jogador","sucata"],[34,"cenário","inimigo"],[35,"inimigo","sucata"],[38,"cenário","jogador"],[69,"cenário","sucata"]]}}},{"nome":"Combinação v2-103","vistas":{"normal":{"tons":{"scene":["#080909","#151616","#252727","#3b3e3e","#565858"],"player":["#001c3d","#024277","#006eb8","#4793d8","#90b7df"],"danger":["#700107","#b31b00","#eb5324","#fd8e7d","#fecac6"],"pickup":["#9e9e9e","#cecece","#ffffff","#fafafa","#f5f5f5"]},"pares":[[29,"cenário","jogador"],[35,"jogador","inimigo"],[41,"inimigo","sucata"],[42,"cenário","inimigo"],[49,"jogador","sucata"],[73,"cenário","sucata"]]},"protan":{"tons":{"scene":["#090909","#161616","#272727","#3e3e3e","#585858"],"player":["#091f3e","#264679","#4973bb","#7496db","#a8b8e1"],"danger":["#2b2605","#504500","#7f711b","#a89f7b","#d4d0c6"],"pickup":["#9e9e9e","#cecece","#ffffff","#fafafa","#f5f5f5"]},"pares":[[22,"jogador","inimigo"],[29,"cenário","inimigo"],[31,"cenário","jogador"],[46,"jogador","sucata"],[47,"inimigo","sucata"],[73,"cenário","sucata"]]},"deutan":{"tons":{"scene":["#090909","#161616","#262627","#3d3d3e","#575758"],"player":["#00193c","#103c76","#2c64b7","#6088d7","#9eb0de"],"danger":["#453c01","#746600","#a5931b","#c3b67b","#e0dac5"],"pickup":["#9e9e9e","#cecece","#ffffff","#fafafa","#f5f5f5"]},"pares":[[28,"cenário","jogador"],[31,"jogador","inimigo"],[36,"inimigo","sucata"],[41,"cenário","inimigo"],[51,"jogador","sucata"],[73,"cenário","sucata"]]},"tritan":{"tons":{"scene":["#080909","#151616","#242727","#3a3e3e","#555858"],"player":["#002429","#004f56","#00808a","#00a3ac","#76c0c4"],"danger":["#7c0005","#c60019","#ff244a","#ff7d8a","#ffc5c9"],"pickup":["#9e9e9e","#cecece","#ffffff","#fafafa","#f5f5f5"]},"pares":[[29,"cenário","jogador"],[35,"jogador","inimigo"],[43,"inimigo","sucata"],[45,"cenário","inimigo"],[46,"jogador","sucata"],[73,"cenário","sucata"]]},"gray":{"tons":{"scene":["#090909","#161616","#272727","#3d3d3d","#585858"],"player":["#1c1c1c","#414141","#6b6b6b","#8e8e8e","#b3b3b3"],"danger":["#343434","#5b5b5b","#868686","#adadad","#d6d6d6"],"pickup":["#9e9e9e","#cecece","#ffffff","#fafafa","#f5f5f5"]},"pares":[[9,"jogador","inimigo"],[26,"cenário","jogador"],[35,"cenário","inimigo"],[38,"inimigo","sucata"],[47,"jogador","sucata"],[73,"cenário","sucata"]]}}}],"vistas":{"normal":"Visão comum","protan":"Protanopia","deutan":"Deuteranopia","tritan":"Tritanopia","gray":"Sem cor"},"criadas":[{"nome":"Calafrio","genero":"Terror","pedido":"Cria uma fonte de terror, escorrendo, para o título do meu jogo"},{"nome":"Penumbra","genero":"Suspense","pedido":"Quero uma fonte de suspense, fina, como se uma lâmina tivesse cortado as letras"},{"nome":"Gargalhada","genero":"Comédia","pedido":"Cria uma fonte engraçada, gordinha, com as letras dançando"},{"nome":"Narigudo","genero":"Caricata","pedido":"Faz uma fonte caricata, cabeçuda e de pé pequeno, tipo desenho animado"},{"nome":"Sucata","genero":"Pós-apocalíptico","pedido":"Cria uma fonte pesada e gasta, de estêncil"},{"nome":"Letreiro","genero":"Fliperama","pedido":"Cria uma fonte inclinada, com uma linha por dentro, como letreiro de fliperama"},{"nome":"Blocos","genero":"Pixel art","pedido":"Cria uma fonte em pixel para o meu jogo"},{"nome":"Faixa","genero":"Cartaz","pedido":"Cria uma fonte alta e estreita, de cartaz, com cantos redondos"}]};
+const $=s=>document.querySelector(s),R=document.documentElement,escuro=matchMedia('(prefers-color-scheme: dark)');
+const E={cor:0,tipo:0,pal:0,vis:'normal'};
+const poe=o=>{for(const k in o)R.style.setProperty('--'+k,o[k])};
+function botoes(el,itens,chave,fim){el.innerHTML='';itens.forEach(([v,html])=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.onclick=()=>{E[chave]=v;marca(el,itens,chave);fim()};el.append(b)});marca(el,itens,chave)}
+function marca(el,itens,chave){[...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',itens[i][0]===E[chave]))}
+function pinta(){const c=D.cartoes[E.cor],[l,...o]=c.cores;poe(escuro.matches?c.escuro:c.claro);poe({lead:l[1],'on-lead':l[2]});
+ $('#faixas').innerHTML=[l,...o].map(([n,h,t],i)=>`<li style="background:${h};color:${t}"><div class="w"><span>${n}${i?'':`, combinação ${c.n}, ${c.origem}`}</span><code>${h}</code></div></li>`).join('')}
+function letra(){poe(D.tipos[E.tipo].v);R.dataset.tipo=E.tipo}
+function cena(){const v=D.cenas[E.pal].vistas[E.vis],t=v.tons,s=t.scene,p=t.player,d=t.danger,k=t.pickup;
+ const carro=(x,y,c,m)=>`<g transform="translate(${x} ${y})${m?' scale(-1 1)':''}"><path d="M-46 0v-18h16l10-17h30l12 17h22v18z" fill="${c[2]}"/><path d="M-46 0v-8h90v8z" fill="${c[1]}"/><path d="M-16-19l7-11h17l8 11z" fill="${s[0]}"/><path d="M-4-35h9v-8h34v5h-25v3z" fill="${c[3]}"/><circle cx="-26" cy="1" r="10" fill="${s[0]}"/><circle cx="26" cy="1" r="10" fill="${s[0]}"/><circle cx="-26" cy="1" r="4" fill="${c[3]}"/><circle cx="26" cy="1" r="4" fill="${c[3]}"/></g>`;
+ const suc=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-13l12 7v13L0 14l-12-7V-6z" fill="${k[2]}"/><path d="M0 1l12-7v13L0 14z" fill="${k[1]}"/></g>`;
+ $('#cena').innerHTML=`<svg viewBox="0 0 640 330" role="img" aria-label="Cena de jogo: um carro do jogador, três inimigos e sucata no chão"><rect width="640" height="330" fill="${s[2]}"/><path d="M0 190l70-62 60 40 86-92 92 104 74-58 88 66 70-48 100 60v130H0z" fill="${s[1]}"/><path d="M0 206h640v124H0z" fill="${s[3]}"/><path d="M0 262h640v6H0z" fill="${s[4]}"/>${suc(236,238)}${suc(286,300)}${suc(338,236)}${carro(120,250,p)}${carro(430,238,d,1)}${carro(560,248,d,1)}${carro(478,308,d,1)}</svg>`;
+ $('#medida').innerHTML=v.pares.map(([n,a,b])=>`<li class="${n<12?'ruim':''}"><span>${a} e ${b}</span><i><b style="width:${Math.min(100,n*1.6)}%"></b></i><span>${n}${n<12?', confunde':''}</span></li>`).join('')}
+botoes($('#cores'),D.cartoes.map((c,i)=>[i,`<span class="mini" aria-hidden="true" style="grid-template-rows:3fr ${'1fr '.repeat(c.cores.length-1)}">${c.cores.map(x=>`<span style="background:${x[1]}"></span>`).join('')}</span>${c.n}`]),'cor',pinta);
+botoes($('#fontes'),D.tipos.map((t,i)=>[i,t.nome]),'tipo',letra);
+botoes($('#paletas'),D.cenas.map((c,i)=>[i,c.nome]),'pal',cena);
+botoes($('#visoes'),Object.entries(D.vistas),'vis',cena);
+$('#amostras').innerHTML=D.criadas.map(c=>`<li><div class="g" style="font-family:'${c.nome}'"></div><p><strong>${c.genero}, ${c.nome}</strong></p><p><q>${c.pedido}</q></p></li>`).join('');
+const digita=()=>document.querySelectorAll('.g').forEach(g=>g.textContent=$('#texto').value||'Ação à meia-noite');
+$('#texto').oninput=digita;digita();
+escuro.addEventListener('change',pinta);pinta();letra();cena();
+document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{const c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copiado';$('#aviso').textContent='Copiado'}catch{getSelection().selectAllChildren(c);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)});
+</script>
+</body>
+</html>

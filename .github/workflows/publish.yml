@@ -51,6 +51,6 @@ jobs:
           MARCA: ${{ steps.versao.outputs.marca }}
         run: |
           gh release create "$MARCA" --target "$GITHUB_SHA" --title "$MARCA" --notes-file dist/NOTES.md \
-            dist/skill-cores.zip dist/skill-cores.tar.gz dist/color-palette.skill dist/SHA256SUMS \
+            dist/skill-cores.zip dist/skill-cores.tar.gz dist/color-palette.skill dist/typography.skill dist/font-maker.skill dist/SHA256SUMS \
             install.sh install.ps1
           echo "Publicada: $MARCA" >> "$GITHUB_STEP_SUMMARY"

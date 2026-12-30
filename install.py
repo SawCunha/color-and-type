@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Instala as skills de cores em um projeto, para Claude Code, OpenCode e Antigravity (agy).
+"""Instala as skills de cores e tipografia em um projeto, para Claude Code, OpenCode e Antigravity (agy).
 
   sh install.sh                              no projeto da pasta atual
   sh install.sh PASTA                        em outra pasta
@@ -18,7 +18,7 @@ O que ele faz, tudo dentro do projeto:
   .claude/skills/ e CLAUDE.md      as skills e um bloco de instrução, para o Claude Code
   .agents/skills/ e AGENTS.md      o mesmo, para OpenCode e Antigravity
   .skill-cores/install.json        versão e escolhas, para atualizar e remover direito
-  .skill-cores/config.toml         o tom e as combinações escolhidas para este projeto
+  .skill-cores/config.toml         as cores e as fontes escolhidas para este projeto
   .gitignore                       deixa fora do git as cópias das skills que você editou
 
 Não mexe em mais nada do projeto.
@@ -39,9 +39,10 @@ ORIGEM = AQUI / "skills"
 VERSAO = (AQUI / "VERSION").read_text(encoding="utf-8").strip()
 INICIO, FIM = "<!-- skill-cores:inicio -->", "<!-- skill-cores:fim -->"
 BLOCO = f"""{INICIO}
-## Color skills
+## Color and typography skills
 For any work that chooses, changes or tests colors, load the skill for it before acting: `color-palette` finds a combination, `color-game` applies it to a game, `color-site` to a site or app, `color-check` tests colors or a screenshot.
-The palette already chosen for this project is in `.skill-cores/config.toml`. Do not replace it unless the user asks.
+For fonts, text sizes, subtitles or the license of a font, load `typography`. To create a font or add missing accents, `font-maker`.
+The palette and fonts already chosen for this project are in `.skill-cores/config.toml`. Do not replace them unless the user asks.
 {FIM}
 """
 # OpenCode e Antigravity leem .agents/skills no projeto; o Claude Code só lê .claude/skills
@@ -50,14 +51,19 @@ AGENTES = {
     "opencode": ("OpenCode", ".agents/skills", "AGENTS.md"),
     "agy": ("Antigravity (agy)", ".agents/skills", "AGENTS.md"),
 }
-CONFIG = """# Cores deste projeto. As skills de cores leem este arquivo antes de sugerir qualquer coisa.
-# Vazio = ainda não escolhido. A IA preenche quando você aprova uma paleta.
+CONFIG = """# Cores e fontes deste projeto. As skills leem este arquivo antes de sugerir qualquer coisa.
+# Vazio = ainda não escolhido. A IA preenche quando você aprova.
 
 [palette]
 tone = ""    # "print" (suave, perto do livro) ou "vivid" (saturado, só volume 1)
 game = ""    # combinação do jogo, como "194" ou "v2-15"
 site = ""    # combinação do site ou app
 brand = ""   # cor da marca que não pode mudar, como "#6b2d5c"
+
+[type]
+title = ""     # fonte dos títulos, como "Young Serif"
+text = ""      # fonte dos textos
+numbers = ""   # fonte dos números do jogo, se for outra
 """
 COMENTARIO = "# Skills de cores: refaça com o instalador"
 IGNORAR = ".skill-cores/previous/"
@@ -264,6 +270,14 @@ class Instalador:
         self.texto(self.ficha, json.dumps(d, ensure_ascii=False, indent=1) + "\n", ler(self.ficha)[1])
 
 
+def sem_escolhas(p):
+    """O arquivo ainda está como o instalador criou, nesta versão ou em outra: tudo vazio."""
+    try:
+        return not any(v for t in tomllib.loads(ler(p)[0]).values() for v in (t.values() if isinstance(t, dict) else [t]))
+    except (tomllib.TOMLDecodeError, UnicodeDecodeError):
+        return False
+
+
 def remover(i, sim):
     presentes = [(o, n) for o, s in i.instaladas.items() for n in s if (i.raiz / o / n).is_dir()]
     if not presentes and not i.base.exists():
@@ -285,7 +299,7 @@ def remover(i, sim):
     if i.simular:
         print("\nNada foi mudado. Rode sem --simular para remover.")
         return
-    if i.config.exists() and ler(i.config)[0] == CONFIG:
+    if i.config.exists() and sem_escolhas(i.config):
         i.config.unlink()
     elif i.config.exists():
         i.diz("mantido", f"{i.rel(i.config)}, que tem as suas escolhas")
@@ -375,7 +389,7 @@ def main():
     if a.simular:
         print("\nNada foi mudado. Rode sem --simular para instalar.")
         return
-    print(f'\nPronto. Abra {" ou ".join(AGENTES[x][0] for x in para)} em {raiz} e diga:\n  "Que cores combinam com este projeto? Mostra 3 opções."')
+    print(f'\nPronto. Abra {" ou ".join(AGENTES[x][0] for x in para)} em {raiz} e diga:\n  "Que cores e fontes combinam com este projeto? Mostra 3 opções de cada."')
     print(f"São {len(fontes)} skills: {', '.join(fontes)}. Chame qualquer uma pelo nome ou só peça o que quer.")
     print("Se já estava aberto, feche e abra de novo para ele ver as skills.")
 

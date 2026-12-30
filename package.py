@@ -8,7 +8,9 @@
   uv run package.py
 
   dist/skill-cores.zip e .tar.gz    o conjunto inteiro, com o instalador
-  dist/color-palette.skill          as quatro skills em uma, para o app do Claude
+  dist/color-palette.skill          as quatro skills de cores em uma, para o app do Claude
+  dist/typography.skill             escolher e medir fontes, para o app do Claude
+  dist/font-maker.skill             criar fontes, para o app do Claude
   dist/NOTES.md                     o trecho desta versão no CHANGELOG.md
   dist/SHA256SUMS                   para conferir o que foi baixado
 
@@ -53,7 +55,8 @@ with zipfile.ZipFile(DIST / "skill-cores.zip", "w") as z, tarfile.open(DIST / "s
             item.size, item.mode = len(dados), modo
             g.addfile(item, io.BytesIO(dados))
 
-NOMES = [d.name for d in sorted(S.iterdir()) if (d / "SKILL.md").exists()]
+TODAS = [d.name for d in sorted(S.iterdir()) if (d / "SKILL.md").exists()]
+NOMES = [n for n in TODAS if n.startswith("color-")]
 objetivo = {n: re.search(r"\*\*Single goal:\*\* (.+)", (S / n / "SKILL.md").read_text(encoding="utf-8"))[1] for n in NOMES}
 UNICA = f"""---
 name: color-palette
@@ -80,9 +83,13 @@ with zipfile.ZipFile(DIST / "color-palette.skill", "w") as z:
         for f in arquivos(S / n):
             parte = f.relative_to(S / n).as_posix()
             por(z, f"color-palette/guides/{n}/{'GUIDE.md' if parte == 'SKILL.md' else parte}", f.read_bytes())
+for n in set(TODAS) - set(NOMES):
+    with zipfile.ZipFile(DIST / f"{n}.skill", "w") as z:
+        for f in arquivos(S / n):
+            por(z, f"{n}/{f.relative_to(S / n).as_posix()}", f.read_bytes())
 
 prontos = sorted(p for p in DIST.iterdir() if p.name != "NOTES.md")
 (DIST / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in prontos), encoding="utf-8", newline="\n")
-print(f"Versão {VERSAO}: {len(NOMES)} skills")
+print(f"Versão {VERSAO}: {len(TODAS)} skills")
 for p in prontos:
     print(f"  {p.name}  {p.stat().st_size // 1024} KB")

@@ -19,7 +19,7 @@ wada.py check "#1f282c" "#007190" "#f3a257" --labels scene,player,danger
 
 It gives the contrast ratio, the tone gap and the separation in normal vision, three kinds of color blindness and grayscale.
 
-- Text needs 4.5:1, large text and interface parts 3:1 (WCAG AA). Pass with a tone gap under 50: only bold or at 18px and up.
+- Text needs 4.5:1, large text and interface parts 3:1 (WCAG AA). Pass with a tone gap under 50: only bold or at 18px and up. For thin or small letters, use `typo.py contrast` from the `typography` skill, which takes size and weight into account.
 - Separation under 12 is weak. That limit is this skill's rule of thumb, not a standard.
 
 ## Color blindness on a screenshot
