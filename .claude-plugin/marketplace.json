@@ -1,0 +1,17 @@
+{
+  "name": "skill-cores",
+  "description": "Paletas do Sanzo Wada para jogos, sites e apps",
+  "owner": {
+    "name": "SawCunha",
+    "url": "https://github.com/SawCunha"
+  },
+  "plugins": [
+    {
+      "name": "color",
+      "description": "Escolhe, aplica e testa cores em jogos, sites e apps, com as 581 combinações de Sanzo Wada.",
+      "source": "./",
+      "strict": false,
+      "homepage": "https://github.com/SawCunha/skill-cores"
+    }
+  ]
+}
