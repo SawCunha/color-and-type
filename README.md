@@ -4,6 +4,8 @@ São 5 skills: 4 escolhem, aplicam e testam cores, e 1 cuida das fontes. As pale
 
 Você pede em português comum. As instruções e os nomes das skills estão em inglês, no padrão da Anthropic, mas elas respondem no seu idioma.
 
+**[Veja os exemplos no site](https://sawcunha.github.io/skill-cores/)**, feito com as próprias skills.
+
 ## 1. Instalar
 
 Funciona com **Claude Code**, **OpenCode** e **Antigravity** (`agy`). Abra o terminal **na pasta do projeto** e rode:
@@ -141,6 +143,8 @@ Edite em `skills/NOME/`, em inglês. Para experimentar antes de publicar, rode d
 SKILL_CORES_VERSAO=local sh install.sh ~/projetos/meu-projeto
 uv run package.py && uv run test_skills.py && uv run test_installer.py
 ```
+
+**Site:** fica em `docs/`. Edite `tools/site.html` e rode `python3 tools/site.py`, que refaz as cores e os números com os scripts. `tools/fonts.py` refaz a lista de fontes.
 
 **Publicar:** aumente o número em `VERSION`, escreva o que mudou no `CHANGELOG.md` em `## 1.1.0 (data)` e envie para a `main`. O GitHub Actions testa no Windows e no Linux, gera os pacotes e publica a versão. Se um desses testes falha, nada é publicado. O macOS é testado à parte e não segura a publicação. Se o número não mudou, ele só testa.
 

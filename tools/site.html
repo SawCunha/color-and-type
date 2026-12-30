@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%NOME%: cores e fontes para jogos e sites</title>
+<meta name="description" content="Skills para Claude Code, OpenCode e Antigravity que escolhem, aplicam e testam cores e fontes em jogos, sites e apps.">
+<meta name="color-scheme" content="light dark">
+<style>
+/*FONTES*/
+/*RAIZ*/
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--text);font:var(--weight-text) var(--text-body)/var(--leading-body) var(--font-text);transition:background-color .35s,color .35s}
+h1,h2,h3{font-family:var(--font-title);font-weight:var(--weight-title);text-wrap:balance;margin:0}
+h2{font-size:var(--text-h1);line-height:var(--leading-h1)}
+h3{font-size:var(--text-h3);line-height:var(--leading-h3)}
+p{margin:0;max-width:var(--measure);text-wrap:pretty}
+a{color:var(--primary-text);text-underline-offset:.18em}
+strong{font-weight:var(--weight-strong)}
+button{font:inherit;font-size:max(16px,1em);color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.w{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+
+/* abertura: um cartão do livro */
+.capa{background:var(--lead);color:var(--on-lead);transition:background-color .35s,color .35s;padding:1.25rem 0 clamp(2.5rem,7vw,5rem)}
+.topo{display:flex;justify-content:space-between;gap:1rem;font-weight:var(--weight-strong)}
+.capa a{color:inherit}
+.capa h1{font-size:clamp(3.3rem,1.2rem + 10.5vw,10.5rem);line-height:max(1.06,calc(var(--leading-h1) - .16));margin:clamp(2.5rem,8vw,6rem) 0 1.5rem;max-width:13ch}
+[data-tipo="2"] .capa h1{font-size:clamp(2.3rem,1rem + 6vw,5.6rem)}[data-tipo="1"] .capa h1{font-size:clamp(2.4rem,1rem + 6.2vw,6rem)}
+.capa p{font-size:var(--text-lead);line-height:var(--leading-lead)}
+.faixas{list-style:none;margin:0;padding:0}
+.faixas li{transition:background-color .35s,color .35s;padding:.7rem 0}
+.faixas .w{display:flex;justify-content:space-between;gap:1rem}
+.faixas code{font:inherit;font-variant-numeric:tabular-nums}
+.troca{background:var(--surface);padding:1.75rem 0}
+.troca .w{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:var(--weight-strong);padding:0;margin-bottom:.6rem}
+.op{margin-top:0!important;display:flex;flex-wrap:wrap;gap:.5rem}
+.op button{background:var(--surface-overlay);border:1.5px solid var(--border);padding:.5rem .85rem;min-height:44px;display:flex;align-items:center;gap:.55rem;text-align:left}
+.op button[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.mini{display:grid;width:26px;height:26px;overflow:hidden;flex:none}
+section{padding:clamp(3.5rem,9vw,6.5rem) 0}
+section>.w>p,.lado>div>p{margin-top:1rem}
+
+/* instalar */
+.cmd{display:flex;align-items:stretch;border:1.5px solid var(--border);background:var(--surface-overlay);margin-top:.6rem}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere;padding:.85rem 1rem;font:.95rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+.cmd button{border:0;background:var(--primary-soft);color:var(--on-primary-soft);padding:0 1.1rem;font-weight:var(--weight-strong);min-width:6.2rem}
+.passos{margin:2rem 0 0;padding:0;list-style:none;display:grid;gap:2.25rem;counter-reset:p}
+.passos li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);counter-increment:p}
+.passos li:before{content:counter(p);font:var(--weight-title) var(--text-h2)/1 var(--font-title);color:var(--primary-text)}
+.passos p{margin-top:.35rem}.passos .so{margin-top:1rem;font-weight:var(--weight-strong)}
+
+/* jogo */
+.jogo{background:var(--surface)}
+.lado{display:grid;gap:2rem;margin-top:2.25rem;align-items:start}
+.cena svg{display:block;width:100%;height:auto}
+.cena .op{margin-top:1rem}
+.cena fieldset{margin-top:1.25rem}
+.medida{list-style:none;margin:1rem 0 0;padding:0}
+.medida li{display:grid;grid-template-columns:minmax(0,1fr) 5rem 6.8rem;gap:.75rem;align-items:center;padding:.55rem 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+.medida i{display:block;height:10px;background:var(--border);opacity:.95;position:relative}
+.medida i b{position:absolute;inset:0 auto 0 0;background:var(--text)}
+.medida .ruim{font-weight:var(--weight-strong)}
+
+/* letra */
+.prova{display:grid;gap:clamp(2.5rem,6vw,4rem);margin-top:2.5rem}
+.par{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:1.25rem}
+figure{margin:0}
+figure{display:grid;grid-template-rows:1fr auto}figure>div{background:var(--surface-raised);border:1px solid var(--border);padding:1.25rem 1.4rem;min-height:10.5rem;display:grid;align-content:center;overflow:hidden}
+figcaption{margin-top:.55rem;color:var(--text-muted)}
+.til{font-size:clamp(2.6rem,1.8rem + 3vw,4rem);line-height:1.3}
+.alt{font-family:Anton,sans-serif;font-size:clamp(2.1rem,1.6rem + 2vw,3rem)}
+.num{font-size:2.6rem;line-height:1.15;text-align:left}.num span{display:block}
+
+/* skills */
+dl{margin:2.25rem 0 0}
+dl>div{display:grid;gap:.35rem 2rem;padding:1.4rem 0;border-top:1.5px solid var(--border)}
+dt{font:var(--weight-title) var(--text-h3)/var(--leading-h3) var(--font-title)}
+dd{margin:0}dd p+p{margin-top:.5rem}
+q{quotes:"“" "”"}
+.peca{color:var(--text-muted)}
+.fim{background:var(--secondary);color:var(--on-secondary);padding:clamp(3rem,7vw,5rem) 0}
+.fim a{color:inherit}.fim ul{padding-left:1.1rem;margin:1rem 0 0}.fim li{max-width:var(--measure);margin-top:.5rem}
+.fim p{margin-top:1.75rem}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:56rem){
+ .lado{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3rem}
+ dl>div{grid-template-columns:15rem minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="capa"><div class="w">
+ <div class="topo"><span>%NOME%</span><a href="https://github.com/%REPO%">GitHub</a></div>
+ <h1>Cor e letra que funcionam na tela</h1>
+ <p>Cinco skills para o seu agente de código escolher, aplicar e testar cores e fontes em jogos, sites e apps. Você pede em português; ele mostra opções, mede e entrega os arquivos.</p>
+</div></header>
+<ul class="faixas" id="faixas" aria-label="Outras cores desta combinação"></ul>
+<div class="troca"><div class="w">
+ <fieldset><legend>Troque as cores desta página</legend><div class="op" id="cores"></div></fieldset>
+ <fieldset><legend>Troque as fontes</legend><div class="op" id="fontes"></div></fieldset>
+</div></div>
+
+<main>
+<section id="usar"><div class="w">
+ <h2>Como usar</h2>
+ <ol class="passos">
+  <li><div><h3>Instale na pasta do projeto</h3><p>Funciona com Claude Code, OpenCode e Antigravity. O instalador cuida do resto e pergunta para qual deles instalar.</p>
+   <p class="so">Linux e macOS</p><div class="cmd"><code>curl -fsSL https://github.com/%REPO%/releases/latest/download/install.sh | sh</code><button type="button">Copiar</button></div>
+   <p class="so">Windows, no PowerShell</p><div class="cmd"><code>irm https://github.com/%REPO%/releases/latest/download/install.ps1 | iex</code><button type="button">Copiar</button></div></div></li>
+  <li><div><h3>Peça do seu jeito</h3><p>Abra o agente na mesma pasta e escreva o que quer:</p><div class="cmd"><code>Que cores e fontes combinam com este projeto? Mostra 3 opções de cada.</code><button type="button">Copiar</button></div></div></li>
+  <li><div><h3>Aprove uma opção</h3><p>A escolha fica anotada no projeto. A próxima conversa parte dela, sem escolher tudo de novo.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="jogo" id="jogo"><div class="w">
+ <h2>No jogo, cada cor tem um trabalho</h2>
+ <p>Verde para o jogador, vermelho para o inimigo, amarelo para a sucata: parece óbvio. Mude a visão para deuteranopia e veja os três virarem a mesma cor. Depois, troque a paleta.</p>
+ <div class="lado">
+  <div class="cena"><div id="cena"></div>
+   <fieldset><legend>Paleta</legend><div class="op" id="paletas"></div></fieldset>
+   <fieldset><legend>Quem está vendo</legend><div class="op" id="visoes"></div></fieldset></div>
+  <div><h3>O quanto dá para distinguir</h3><p>Abaixo de 12, o par se confunde e precisa de outra forma ou contorno. Esse limite é uma regra prática das skills, e a simulação é um cálculo, não um teste com pessoas.</p><ul class="medida" id="medida" aria-live="polite"></ul></div>
+ </div>
+</div></section>
+
+<section id="letra"><div class="w">
+ <h2>Na letra, três coisas que quase ninguém confere</h2>
+ <div class="prova">
+  <div><h3>O til</h3><p>Uma fonte pode ter o “ã” e ainda assim escrever “nào”. Olhamos o til de %FONTES% famílias, uma por uma.</p>
+   <div class="par"><figure><div class="til" style="font-family:Orbitron;font-weight:700">não, manhã</div><figcaption>Orbitron: o til parece crase</figcaption></figure><figure><div class="til" style="font-family:Oxanium;font-weight:700">não, manhã</div><figcaption>Oxanium: mesmo clima, til claro</figcaption></figure></div></div>
+  <div><h3>O acento na maiúscula</h3><p>Em título apertado, o Ç de uma linha bate no Á da linha de baixo. A altura certa muda de fonte para fonte, então o script mede.</p>
+   <div class="par"><figure><div class="alt" style="line-height:1.05"><span>FORÇA, CAÇA<br>ÁGUA, ÂNCORA</span></div><figcaption>Anton com altura de linha 1,05</figcaption></figure><figure><div class="alt" style="line-height:%SPAN%"><span>FORÇA, CAÇA<br>ÁGUA, ÂNCORA</span></div><figcaption>Anton com %SPANV%, o que ela pede</figcaption></figure></div></div>
+  <div><h3>O número que muda</h3><p>Se cada algarismo tem uma largura, o contador treme a cada segundo. Compare onde cada linha termina.</p>
+   <div class="par"><figure><div class="num" style="font-family:Teko;font-weight:500"><span>1.111</span><span>7.171</span><span>8.888</span></div><figcaption>Teko: larguras diferentes</figcaption></figure><figure><div class="num" style="font-family:Oxanium;font-weight:600"><span>1.111</span><span>7.171</span><span>8.888</span></div><figcaption>Oxanium: larguras iguais</figcaption></figure></div></div>
+ </div>
+</div></section>
+
+<section id="skills"><div class="w">
+ <h2>As cinco skills</h2>
+ <p>O agente escolhe sozinho a skill certa para o pedido. Se preferir, chame pelo nome.</p>
+ <dl>
+  <div><dt>color-palette</dt><dd><p>Acha a combinação por clima, cor, estação ou tema, entre as 581 dos dois livros de Sanzo Wada.</p><p class="peca"><q>Quero uma paleta calma que combine com #6b2d5c</q></p></dd></div>
+  <div><dt>color-game</dt><dd><p>Dá um papel a cada cor, com luz e sombra, e gera arquivos para Unity, Unreal, Krita e Aseprite.</p><p class="peca"><q>Aplica a 194 no jogo, em cena noturna</q></p></dd></div>
+  <div><dt>color-site</dt><dd><p>Monta o tema claro e o escuro em CSS e Tailwind, com o contraste de cada texto conferido.</p><p class="peca"><q>Faz o tema escuro com a cor da minha marca</q></p></dd></div>
+  <div><dt>color-check</dt><dd><p>Testa cores que já existem ou uma imagem da tela, incluindo daltonismo.</p><p class="peca"><q>Dá para distinguir o inimigo da sucata nesta imagem?</q></p></dd></div>
+  <div><dt>typography</dt><dd><p>Compara fontes lado a lado, monta os tamanhos e confere acento e licença do arquivo.</p><p class="peca"><q>Que fonte usar no jogo? Vai rodar no Steam Deck</q></p></dd></div>
+ </dl>
+</div></section>
+</main>
+
+<footer class="fim"><div class="w">
+ <h2>O que ainda não foi testado</h2>
+ <ul><li>Os arquivos para Unity, Unreal, Krita e Aseprite não foram abertos dentro desses programas.</li><li>A simulação de daltonismo não substitui um teste com pessoas daltônicas.</li><li>Clima de cor e par de fontes são sugestões de gosto. A decisão é sua.</li></ul>
+ <p>Esta página foi feita com as skills: cores, medidas e tamanhos saíram dos scripts. Combinações de Sanzo Wada; os dados e as licenças estão no <a href="https://github.com/%REPO%#8-créditos">repositório</a>. Fontes com licença aberta, <a href="https://github.com/%REPO%/tree/main/docs/fonts">junto dos arquivos</a>.</p>
+</div></footer>
+<p class="oculto" role="status" id="aviso"></p>
+
+<script>
+const D=/*DADOS*/;
+const $=s=>document.querySelector(s),R=document.documentElement,escuro=matchMedia('(prefers-color-scheme: dark)');
+const E={cor:0,tipo:0,pal:0,vis:'normal'};
+const poe=o=>{for(const k in o)R.style.setProperty('--'+k,o[k])};
+function botoes(el,itens,chave,fim){el.innerHTML='';itens.forEach(([v,html])=>{const b=document.createElement('button');b.type='button';b.innerHTML=html;b.onclick=()=>{E[chave]=v;marca(el,itens,chave);fim()};el.append(b)});marca(el,itens,chave)}
+function marca(el,itens,chave){[...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',itens[i][0]===E[chave]))}
+function pinta(){const c=D.cartoes[E.cor],[l,...o]=c.cores;poe(escuro.matches?c.escuro:c.claro);poe({lead:l[1],'on-lead':l[2]});
+ $('#faixas').innerHTML=[l,...o].map(([n,h,t],i)=>`<li style="background:${h};color:${t}"><div class="w"><span>${n}${i?'':`, combinação ${c.n}, ${c.origem}`}</span><code>${h}</code></div></li>`).join('')}
+function letra(){poe(D.tipos[E.tipo].v);R.dataset.tipo=E.tipo}
+function cena(){const v=D.cenas[E.pal].vistas[E.vis],t=v.tons,s=t.scene,p=t.player,d=t.danger,k=t.pickup;
+ const carro=(x,y,c,m)=>`<g transform="translate(${x} ${y})${m?' scale(-1 1)':''}"><path d="M-46 0v-18h16l10-17h30l12 17h22v18z" fill="${c[2]}"/><path d="M-46 0v-8h90v8z" fill="${c[1]}"/><path d="M-16-19l7-11h17l8 11z" fill="${s[0]}"/><path d="M-4-35h9v-8h34v5h-25v3z" fill="${c[3]}"/><circle cx="-26" cy="1" r="10" fill="${s[0]}"/><circle cx="26" cy="1" r="10" fill="${s[0]}"/><circle cx="-26" cy="1" r="4" fill="${c[3]}"/><circle cx="26" cy="1" r="4" fill="${c[3]}"/></g>`;
+ const suc=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-13l12 7v13L0 14l-12-7V-6z" fill="${k[2]}"/><path d="M0 1l12-7v13L0 14z" fill="${k[1]}"/></g>`;
+ $('#cena').innerHTML=`<svg viewBox="0 0 640 330" role="img" aria-label="Cena de jogo: um carro do jogador, três inimigos e sucata no chão"><rect width="640" height="330" fill="${s[2]}"/><path d="M0 190l70-62 60 40 86-92 92 104 74-58 88 66 70-48 100 60v130H0z" fill="${s[1]}"/><path d="M0 206h640v124H0z" fill="${s[3]}"/><path d="M0 262h640v6H0z" fill="${s[4]}"/>${suc(236,238)}${suc(286,300)}${suc(338,236)}${carro(120,250,p)}${carro(430,238,d,1)}${carro(560,248,d,1)}${carro(478,308,d,1)}</svg>`;
+ $('#medida').innerHTML=v.pares.map(([n,a,b])=>`<li class="${n<12?'ruim':''}"><span>${a} e ${b}</span><i><b style="width:${Math.min(100,n*1.6)}%"></b></i><span>${n}${n<12?', confunde':''}</span></li>`).join('')}
+botoes($('#cores'),D.cartoes.map((c,i)=>[i,`<span class="mini" aria-hidden="true" style="grid-template-rows:3fr ${'1fr '.repeat(c.cores.length-1)}">${c.cores.map(x=>`<span style="background:${x[1]}"></span>`).join('')}</span>${c.n}`]),'cor',pinta);
+botoes($('#fontes'),D.tipos.map((t,i)=>[i,t.nome]),'tipo',letra);
+botoes($('#paletas'),D.cenas.map((c,i)=>[i,c.nome]),'pal',cena);
+botoes($('#visoes'),Object.entries(D.vistas),'vis',cena);
+escuro.addEventListener('change',pinta);pinta();letra();cena();
+document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{const c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copiado';$('#aviso').textContent='Copiado'}catch{getSelection().selectAllChildren(c);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)});
+</script>
+</body>
+</html>
