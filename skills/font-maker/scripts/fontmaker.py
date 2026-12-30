@@ -5,7 +5,8 @@
 """Makes fonts: pixel, title fonts from strokes, fonts from a drawing, and missing accents in open fonts.
 
   fontmaker.py strokes  --name "My Title" --out DIR [--weight 110] [--width 1] [--xheight .72] [--contrast 1] [--corner round|sharp|cut] [--radius .5]
-                        [--ends flat|round] [--slant 0] [--space 1] [--stencil] [--inline] [--worn 0-10] [--letters my-letters.json]
+                        [--ends flat|round] [--slant 0] [--space 1] [--stencil] [--inline] [--slice] [--worn 0-10] [--rough 0-10] [--drip 0-10]
+                        [--bounce 0-10] [--flare -10 to 10] [--letters my-letters.json]
   fontmaker.py pixel    --name "My Pixel" --out DIR [--drawing my-letters.txt] [--bold] [--wide]
   fontmaker.py template --out sheet.png                       page to print, or to draw on a tablet
   fontmaker.py trace    PHOTO --name "My Hand" --out DIR [--smooth 1] [--space 1]
@@ -27,6 +28,7 @@ try:
     from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
     from fontTools.fontBuilder import FontBuilder
     from fontTools.pens.basePen import BasePen
+    from fontTools.pens.cu2quPen import Cu2QuPen
     from fontTools.pens.recordingPen import DecomposingRecordingPen
     from fontTools.pens.transformPen import TransformPen
     from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -86,14 +88,14 @@ def empty(p):
 
 
 # ---------- assembling ----------
-def accents(shapes, marks, xh, gap):
+def accents(shapes, marks, xh, gap, plain=None):
     """Puts each mark over (or under) its letter. The dot of i and j leaves room for the mark."""
     for ch in ACCENTED:
         base, mark = split(ch)
         if ch in shapes or base not in shapes or mark not in marks:
             continue
         b, m = shapes["ı" if base == "i" else base], marks[mark]
-        bx0, by0, bx1, by1 = b.bounds
+        bx0, by0, bx1, by1 = (plain or shapes)["ı" if base == "i" else base].bounds  # where the letter ends, not where a drop ends
         mx0, my0, mx1, my1 = m.bounds
         dx = (bx0 + bx1) / 2 - (mx0 + mx1) / 2
         if mark == "cedilla":
@@ -200,7 +202,7 @@ def save(a, shapes, widths, pairs, cap, xh, up, down, credit="", extra=""):
     for ch, p in shapes.items():
         n = gname(ch)
         pen = TTGlyphPen(None)
-        p.draw(pen)
+        p.draw(Cu2QuPen(pen, .8))
         order.append(n); cmap[ord(ch)] = n; glyphs[n] = pen.glyph(round=round); adv[n] = widths[ch]
     for alias, ch in ALIAS.items():
         if ch in shapes and ord(alias) not in cmap:
@@ -277,7 +279,7 @@ def outline(spec, a, w, h, t, box=None, core=None):
         pts = [pos(x) for x in (toks[:-1] if closed else toks)]
         pts = [((x, y * ky), s) for (x, y), s in pts]
         p, n = pathops.Path(), len(pts)
-        R = 0 if a.corner == "sharp" else a.radius * (.62 * max(w, .3 * h["x"]) if not box else box[0])
+        R = (.16 if a.corner == "sharp" else a.radius) * (.62 * max(w, .3 * h["x"]) if not box else box[0])
 
         def corner(i):
             (x, y), sharp = pts[i]
@@ -295,7 +297,7 @@ def outline(spec, a, w, h, t, box=None, core=None):
                 (p.moveTo if i == 0 else p.lineTo)(*pts[i][0])
             else:
                 (p.moveTo if i == 0 else p.lineTo)(*c[0])
-                if a.corner == "cut":
+                if a.corner != "round":  # "sharp" keeps a small cut, or D and O would be the same
                     p.lineTo(*c[2])
                 else:
                     k = .5523
@@ -339,7 +341,6 @@ def cmd_strokes(a):
         except (OSError, ValueError, TypeError) as e:
             sys.exit(f"--letters: a JSON file like {{\"A\": [1.08, \"0,b .5,c! 1,b\"]}} ({e})")
     unit = 430 * a.width
-    rnd = random.Random(a.seed)
     shapes = {}
     for ch, (w, spec) in letters.items():
         W = w * unit
@@ -379,20 +380,117 @@ def cmd_strokes(a):
                 shapes[ch] = cut(shapes[ch], line)
                 if ch == "i":
                     shapes["ı"] = cut(shapes["ı"], line)
-    accents(shapes, marks, h["x"], max(34, 74 - a.weight * .15))
+    # Effects before the accents, so that "a" and "ã" carry the same marks
+    clean_shapes = dict(shapes)
+    shapes = {ch: effects(p, a, random.Random(f"{a.seed}{'i' if ch == 'ı' else ch}"), cap) for ch, p in shapes.items()}
+    dry = argparse.Namespace(**{**vars(a), "drip": 0, "flare": 0})  # a dripping tilde would run into its letter
+    marks = {m: effects(p, dry, random.Random(f"{a.seed}{m}"), cap) for m, p in marks.items()}
+    accents(shapes, marks, h["x"], max(34, 74 - a.weight * .15), clean_shapes)
     ordinals(shapes, cap, h["x"], a.weight * .6)
     for ch, m in SPACING_MARKS.items():
         shapes[ch] = moved(marks[m], dy=h["x"] + 60 if m != "cedilla" else -marks[m].bounds[3])
-    if a.worn:
-        for ch in shapes:
-            shapes[ch] = wear(shapes[ch], a.worn, a.weight, rnd)
+    for ch in shapes:
+        if a.bounce:
+            shapes[ch] = bounce(shapes[ch], a.bounce, random.Random(f"{a.seed}{split(ch)[0] or ('i' if ch == 'ı' else ch)}"), cap)
     if a.slant:
         k = math.tan(math.radians(a.slant))
         shapes = {c: moved(p, skew=k) for c, p in shapes.items()}
     widths, shapes, pairs = space_out(shapes, cap, h["x"], (58 + 14 / max(.3, a.width)) * a.space * (1 if a.weight < 150 else .85))
     top = max(p.bounds[3] for c, p in shapes.items() if not empty(p) and c in "ÁÂÃÀÉÊÕ")
-    low = min(p.bounds[1] for c, p in shapes.items() if not empty(p) and c in "gpqçÇ")
+    low = max(-420, min(p.bounds[1] for c, p in shapes.items() if not empty(p) and (c.isalnum() if a.drip or a.bounce else c in "gpqçÇ")))
     save(a, shapes, widths, pairs, cap, h["x"], top + 20, low - 20)
+
+
+def bend(p, fn, size=45):
+    """Moves every point with fn(x, y), cutting long lines first so that they can curve."""
+    q = pathops.Path()
+
+    class Bend(BasePen):
+        def _moveTo(self, z):
+            q.moveTo(*fn(*z)); self.first = z
+
+        def _lineTo(self, z):
+            a = self._getCurrentPoint()
+            n = max(1, round(math.dist(a, z) / size))
+            for i in range(1, n + 1):
+                q.lineTo(*fn(a[0] + (z[0] - a[0]) * i / n, a[1] + (z[1] - a[1]) * i / n))
+
+        def _curveToOne(self, b, c, d):
+            q.cubicTo(*fn(*b), *fn(*c), *fn(*d))
+
+        def _qCurveToOne(self, b, c):
+            q.quadTo(*fn(*b), *fn(*c))
+
+        def _closePath(self):
+            if self._getCurrentPoint() != self.first:
+                self._lineTo(self.first)
+            q.close()
+    p.draw(Bend(None))
+    return clean(q)
+
+
+def effects(p, a, rnd, cap):
+    if empty(p):
+        return p
+    x0, y0, x1, y1 = p.bounds
+    cx = (x0 + x1) / 2
+    if a.slice and y1 - y0 > cap * .3:  # a blade through the letter, and the top half slips
+        y, k, far = cap * .43, .16, 4000
+        def half(up):
+            q, s = pathops.Path(), 1 if up else -1
+            g = 9 * s
+            q.moveTo(-far, y - far * k + g); q.lineTo(far, y + far * k + g); q.lineTo(far, y + far * k + far * s); q.lineTo(-far, y - far * k + far * s); q.close()
+            return clean(pathops.op(p, clean(q), pathops.PathOp.INTERSECTION))
+        slip = min(60, a.weight * .6)
+        p = joined(moved(half(True), slip, slip * k), half(False))
+    if a.flare:
+        f = a.flare * .085
+        p = bend(p, lambda x, y: (cx + (x - cx) * (1 + f * (.5 - y / cap)), y))
+    if a.worn:
+        p = wear(p, a.worn, a.weight, rnd)
+    if a.rough:  # short, uneven bites and splinters along the border
+        r = a.rough * a.weight * .013
+        def shake(x, y):
+            return x + rnd.uniform(-r, r), y + rnd.uniform(-r, r)
+        p = bend(p, shake, max(16, 46 - a.rough * 3))
+    if a.drip:
+        p = drip(p, a.drip, a.weight, rnd)
+    return p
+
+
+def bounce(p, level, rnd, cap):
+    if empty(p):
+        return p
+    an, dy, s = math.radians(rnd.uniform(-1.3, 1.3) * level), rnd.uniform(-5, 5) * level, 1 + rnd.uniform(-.011, .011) * level
+    c, z, cy, cx = math.cos(an) * s, math.sin(an) * s, cap * .35, (p.bounds[0] + p.bounds[2]) / 2
+    return bend(p, lambda x, y: (cx + (x - cx) * c - (y - cy) * z, cy + dy + (x - cx) * z + (y - cy) * c), 1e9)
+
+
+def drip(p, level, weight, rnd):
+    """Drops that run down from the lowest border, each with its own length."""
+    pen = Points(6)
+    p.draw(pen)
+    low = {}
+    for x, y in pen.pts:
+        k = round(x / 12)
+        low[k] = min(low.get(k, 1e9), y)
+    keys = sorted(low)
+    drops, x, end = [p], keys[0] + 2, keys[-1] - 2
+    while x <= end:
+        if x in low and rnd.random() < .16 + level * .035:
+            w = weight * rnd.uniform(.15, .27)
+            flat = [low[k] for k in range(x - 1, x + 2) if k in low]
+            if max(flat) - min(flat) < 14:  # only where the border is nearly flat
+                top, size = max(flat), rnd.uniform(.25, 1) ** 2 * level * 36 + w
+                q, cxx = pathops.Path(), x * 12
+                q.moveTo(cxx - w * 2.1, top + 6); q.quadTo(cxx - w * .8, top, cxx - w * .62, top - size * .35)
+                q.lineTo(cxx - w * .8, top - size); q.cubicTo(cxx - w * 1.15, top - size - w * 2.2, cxx + w * 1.15, top - size - w * 2.2, cxx + w * .8, top - size)
+                q.lineTo(cxx + w * .62, top - size * .35); q.quadTo(cxx + w * .8, top, cxx + w * 2.1, top + 6)
+                q.lineTo(cxx + w * 1.2, top + weight * .3); q.lineTo(cxx - w * 1.2, top + weight * .3); q.close()
+                drops.append(clean(q))
+                x += round(w * 2.4 / 12)
+        x += rnd.randint(2, 5)
+    return joined(*drops)
 
 
 def wear(p, level, weight, rnd):
@@ -736,7 +834,7 @@ def cmd_complete(a):
         name = gname(ch)
         if name in order and ord(ch) not in cmap:
             name += ".new"
-        pen = TTGlyphPen(None); p.draw(pen)
+        pen = TTGlyphPen(None); p.draw(Cu2QuPen(pen, .8))
         g = pen.glyph(round=round)
         if name not in order:
             order.append(name)
@@ -825,7 +923,7 @@ def main():
     s.add_argument("--contrast", type=float, default=1, help="horizontal strokes compared with vertical ones")
     s.add_argument("--corner", choices=("round", "sharp", "cut"), default="round"); s.add_argument("--radius", type=float, default=.5)
     s.add_argument("--ends", choices=("flat", "round"), default="flat"); s.add_argument("--slant", type=float, default=0); s.add_argument("--space", type=float, default=1)
-    s.add_argument("--stencil", action="store_true"); s.add_argument("--inline", action="store_true"); s.add_argument("--worn", type=float, default=0); s.add_argument("--seed", type=int, default=1); s.add_argument("--letters")
+    s.add_argument("--stencil", action="store_true"); s.add_argument("--inline", action="store_true"); s.add_argument("--slice", action="store_true"); s.add_argument("--worn", type=float, default=0); s.add_argument("--rough", type=float, default=0); s.add_argument("--drip", type=float, default=0); s.add_argument("--bounce", type=float, default=0); s.add_argument("--flare", type=float, default=0); s.add_argument("--seed", type=int, default=1); s.add_argument("--letters")
     s = cmd("pixel"); s.add_argument("--drawing"); s.add_argument("--bold", action="store_true"); s.add_argument("--wide", action="store_true")
     cmd("template", False)
     s = cmd("trace"); s.add_argument("photo"); s.add_argument("--smooth", type=float, default=1); s.add_argument("--space", type=float, default=1); s.add_argument("--ink", type=int, default=140)

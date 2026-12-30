@@ -30,10 +30,14 @@ def roda(script, *args):
 # Combinação, cor que toma conta da abertura e de onde ela vem
 CARTOES = [("v2-32", "Pale King's Blue", "junho"), ("v2-131", "Yellow Ocher", "roupas e acessórios"), ("145", "Citron Yellow", "volume 1"), ("v2-186", "Grenadine Pink", "livros e cartazes")]
 # Fontes criadas pela font-maker para este site: nome, opções e o pedido que levaria a elas
-CRIADAS = [("Faixa", "strokes --weight 128 --width .66 --radius .95 --contrast .8 --xheight .76", "Cria uma fonte alta e estreita, de cartaz, com cantos redondos"),
-           ("Sucata", "strokes --weight 170 --width .8 --corner cut --radius .35 --stencil --worn 5", "Cria uma fonte pesada e gasta, de estêncil, para um jogo pós-apocalíptico"),
-           ("Letreiro", "strokes --weight 150 --radius .9 --inline --slant 10", "Cria uma fonte inclinada, com uma linha por dentro, como letreiro de fliperama"),
-           ("Blocos", "pixel", "Cria uma fonte em pixel para o meu jogo")]
+CRIADAS = [("Calafrio", "Terror", "strokes --weight 128 --width .8 --corner sharp --contrast .85 --space 1.15 --rough 3 --drip 6", "Cria uma fonte de terror, escorrendo, para o título do meu jogo"),
+           ("Penumbra", "Suspense", "strokes --weight 88 --width .66 --radius .6 --contrast .5 --xheight .64 --space 1.5 --slice", "Quero uma fonte de suspense, fina, como se uma lâmina tivesse cortado as letras"),
+           ("Gargalhada", "Comédia", "strokes --weight 165 --width 1.05 --ends round --radius 1 --bounce 7 --xheight .8", "Cria uma fonte engraçada, gordinha, com as letras dançando"),
+           ("Narigudo", "Caricata", "strokes --weight 170 --width .92 --radius 1 --contrast .62 --flare -6 --bounce 4 --xheight .84", "Faz uma fonte caricata, cabeçuda e de pé pequeno, tipo desenho animado"),
+           ("Sucata", "Pós-apocalíptico", "strokes --weight 170 --width .8 --corner cut --radius .35 --stencil --worn 5", "Cria uma fonte pesada e gasta, de estêncil"),
+           ("Letreiro", "Fliperama", "strokes --weight 150 --radius .9 --inline --slant 10", "Cria uma fonte inclinada, com uma linha por dentro, como letreiro de fliperama"),
+           ("Blocos", "Pixel art", "pixel", "Cria uma fonte em pixel para o meu jogo"),
+           ("Faixa", "Cartaz", "strokes --weight 128 --width .66 --radius .95 --contrast .8 --xheight .76", "Cria uma fonte alta e estreita, de cartaz, com cantos redondos")]
 arq = lambda nome: str(DOCS / "fonts" / f"{nome}.ttf")
 PARES = [(arq("Faixa"), "Hanken Grotesk"), ("Young Serif", "Nunito"), (arq("Blocos"), "Figtree")]
 JOGO = [("194", "vivid", "Combinação 194"), ("v2-103", "print", "Combinação v2-103")]
@@ -93,35 +97,65 @@ def fontes():
     (DOCS / "fonts").mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
-        for nome, op, _ in CRIADAS:
+        for nome, _, op, _ in CRIADAS:
             subprocess.run(["uv", "run", "-q", str(RAIZ / "skills/font-maker/scripts/fontmaker.py"), *op.split(), "--name", nome, "--author", "SawCunha", "--license", "ofl", "--out", str(t / nome)], check=True, capture_output=True)
             pathlib.Path(arq(nome)).write_bytes((t / nome / f"{nome}-Regular.ttf").read_bytes())
-        for a, b in [*PARES, (arq("Sucata"), arq("Letreiro")), ("Orbitron", "Oxanium"), ("Anton", "Teko")]:
+        for a, b in [*PARES, *[(arq(a), arq(b)) for a, b in (("Sucata", "Letreiro"), ("Calafrio", "Penumbra"), ("Gargalhada", "Narigudo"))], ("Orbitron", "Oxanium"), ("Anton", "Teko")]:
             roda("typography/scripts/typo.py", "build", "--title", a, "--text", b, "--mode", "site", "--out", t, "--download")
             subprocess.run(["sh", str(t / "woff2.sh")], check=True, capture_output=True)
         for f in [*(t / "woff2").glob("*.woff2"), *(t / "fonts").glob("*.txt")]:
             (DOCS / "fonts" / f.name).write_bytes(f.read_bytes())
         ofl = (DOCS / "fonts/YoungSerif-OFL.txt").read_text(encoding="utf-8").replace("\r\n", "\n")
-        nossas = "Copyright 2026 SawCunha (https://github.com/SawCunha), fonts " + ", ".join(n for n, _, _ in CRIADAS) + "\n\n"
+        nossas = "Copyright 2026 SawCunha (https://github.com/SawCunha), fonts " + ", ".join(c[0] for c in CRIADAS) + "\n\n"
         (DOCS / "fonts/Fontes-criadas-OFL.txt").write_text(nossas + ofl[ofl.index("This Font Software is licensed"):], encoding="utf-8", newline="\n")
 
 
 if "--fontes" in sys.argv:
     fontes()
+    with tempfile.TemporaryDirectory() as t:
+        r = subprocess.run(["uv", "run", "-q", str(RAIZ / "tools/processo.py"), t, *CRIADAS[0][2].split()[1:]], capture_output=True, text=True, encoding="utf-8")
+        assert r.returncode == 0, r.stderr
+        (RAIZ / "tools/processo.json").write_text(r.stdout, encoding="utf-8")
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
     dados = {"cartoes": cartoes(t), "tipos": tipos(t), "cenas": cenas(t), "vistas": VISTAS}
-usadas = [typo.find(n) for par in PARES for n in par] + [typo.find(n) for n in (arq("Sucata"), arq("Letreiro"), "Orbitron", "Oxanium", "Anton", "Teko")]
+usadas = [typo.find(n) for par in PARES for n in par] + [typo.find(n) for n in (*(arq(c[0]) for c in CRIADAS if c[0] not in ("Faixa", "Blocos")), "Orbitron", "Oxanium", "Anton", "Teko")]
 css = typo.faces(usadas, "fonts/", "woff2") + "".join(typo.fallback(f) for f in usadas[:6])
 var = lambda d: "".join(f"--{k}:{x};" for k, x in d.items())
 c0 = dados["cartoes"][0]
 lider = f"--lead:{c0['cores'][0][1]};--on-lead:{c0['cores'][0][2]};"
 raiz = f":root{{{lider}{var(c0['claro'])}{var(dados['tipos'][0]['v'])}}}@media(prefers-color-scheme:dark){{:root{{{var(c0['escuro'])}}}}}"
-dados["criadas"] = [{"nome": n, "op": f"fontmaker.py {o}", "pedido": q} for n, o, q in CRIADAS]
+dados["criadas"] = [{"nome": n, "genero": g, "pedido": q} for n, g, _, q in CRIADAS]
+processo = json.loads((RAIZ / "tools/processo.json").read_text(encoding="utf-8"))
 anton = typo.find("Anton")
+
+
+def etapas(p):
+    """As seis etapas em SVG. A cor de destaque marca o que entrou em cada uma."""
+    w, marca = p["largura"], 'fill="var(--primary-ui)"'
+    svg = lambda dentro, diz: f'<svg viewBox="-30 -960 {w + 60} 1290" role="img" aria-label="{diz}" fill="currentColor">{dentro}</svg>'
+    d = lambda ps: "".join(f'<path d="{x}"/>' for x in ps)
+    linhas = "".join(f'<polyline points="{x}" fill="none" stroke="currentColor" stroke-width="12"/>' for x in p["linhas"]) + "".join(f'<circle cx="{x}" cy="{y}" r="20" {marca}/>' for x, y in p["pontos"])
+    guia = "".join(f'<path d="M{x} -760V120" stroke="var(--primary-ui)" stroke-width="10" stroke-dasharray="34 22"/>' for x in p["posicoes"])
+    sob = lambda novo, velho: f'<g {marca}>{d(novo)}</g>{d(velho)}'
+    return [("Esqueleto", "Cada letra começa como linhas e pontos. É aqui que ela ganha a forma.", svg(linhas, "Linhas e pontos da palavra nao")),
+            ("Espessura", "As linhas engordam. As horizontais ficam um pouco mais finas, para o olho ver tudo igual.", svg(d(p["limpa"]), "A palavra nao com traço grosso")),
+            ("Contorno", "A borda ganha falhas irregulares, sempre as mesmas para a mesma letra.", svg(d(p["irregular"]), "A palavra nao com a borda irregular")),
+            ("Gotas", "O sangue escorre só de onde a borda de baixo é reta.", svg(sob(p["gotas"], p["irregular"]), "A palavra nao com gotas embaixo")),
+            ("Acento", "O til é montado sobre a letra. O script faz o mesmo com os outros acentos do português.", svg(sob(p["acento"], p["gotas"]), "A palavra não, com o til")),
+            ("Espaço", "Cada lado recebe a folga que a forma pede, e pares soltos, como AV, são aproximados.", svg(d(p["acento"]) + guia, "A palavra não com as divisas entre as letras"))]
+
+
+f0 = typo.find(arq(CRIADAS[0][0]))
+passo = "".join(f'<li><div class="q">{s}</div><h3>{t}</h3><p>{x}</p></li>' for t, x, s in etapas(processo))
+ficha = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in [
+    ("Gênero", CRIADAS[0][1]), ("Pedido", f"<q>{CRIADAS[0][3]}</q>"), ("Caracteres", f"{processo['caracteres']}, com todos os acentos do português"), ("Pares aproximados", processo["pares"]),
+    ("Algarismos", "mesma largura, o contador não treme" if f0["digits"] == "even" else "larguras diferentes"), ("Menor tamanho em tela de 1080p", f"{typo.math.ceil(18 / processo['corpo'])} px no PC e {typo.math.ceil(26 / processo['corpo'])} px na TV"),
+    ("Altura de linha", f"{max(f0['span'], 1.1):.2f}".replace(".", ",") + ", para Á e Ç não se tocarem"), ("Arquivo", f"TTF, {f0['kb']} KB"), ("Serve para", "título e texto curto"), ("Licença", "aberta (OFL)")])
+receita = "fontmaker.py strokes --name Calafrio " + CRIADAS[0][2].split(" ", 1)[1]
 pagina = (RAIZ / "tools/site.html").read_text(encoding="utf-8")
 for k, v in {"/*FONTES*/": css, "/*RAIZ*/": raiz, "/*DADOS*/": json.dumps(dados, ensure_ascii=False, separators=(",", ":")), "%REPO%": REPO, "%NOME%": REPO.split("/")[1], "%SPAN%": f"{anton['span']:.2f}", "%SPANV%": f"{anton['span']:.2f}".replace(".", ","),
-             "%FONTES%": str(len(typo.FONTS))}.items():
+             "%FONTES%": str(len(typo.FONTS)), "<!--PASSOS-->": passo, "<!--FICHA-->": ficha, "%RECEITA%": receita}.items():
     pagina = pagina.replace(k, v)
 DOCS.mkdir(exist_ok=True)
 (DOCS / "index.html").write_text(pagina, encoding="utf-8")

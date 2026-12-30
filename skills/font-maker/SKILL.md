@@ -30,6 +30,7 @@ Reply in the user's language. Run `scripts/fontmaker.py` from this skill's folde
 fontmaker.py strokes --name "Sucata" --author "Ana" --weight 170 --width .8 --corner cut --radius .35 --stencil --worn 5 --out font-sucata
 fontmaker.py strokes --name "Letreiro" --author "Ana" --weight 150 --radius .9 --inline --slant 10 --out font-letreiro
 fontmaker.py strokes --name "Faixa" --author "Ana" --weight 128 --width .66 --radius .95 --contrast .8 --out font-faixa
+fontmaker.py strokes --name "Calafrio" --author "Ana" --weight 128 --width .8 --corner sharp --contrast .85 --space 1.15 --rough 3 --drip 6 --out font-calafrio
 ```
 
 | Option | Does |
@@ -41,6 +42,21 @@ fontmaker.py strokes --name "Faixa" --author "Ana" --weight 128 --width .66 --ra
 | `--ends round` | Soft ends, friendly |
 | `--contrast` | Horizontal strokes against vertical ones: 0.6 elegant, 1.3 strange, western |
 | `--stencil`, `--inline`, `--worn 1-10`, `--slant` | Stencil bridges, a line inside, scratches, tilt |
+| `--slice` | A blade through the letters, and the top half slips |
+| `--rough 1-10`, `--drip 1-10` | Uneven border; drops running down |
+| `--bounce 1-10` | Each letter tilts and jumps a little |
+| `--flare -10 to 10` | Narrow top and wide feet, or the opposite below zero |
+
+Starting points by genre. Change them; two games with the same recipe look the same.
+
+| Genre | Recipe |
+|---|---|
+| Horror | `--weight 128 --width .8 --corner sharp --contrast .85 --space 1.15 --rough 3 --drip 6` |
+| Suspense | `--weight 88 --width .66 --radius .6 --contrast .5 --xheight .64 --space 1.5 --slice` |
+| Comedy | `--weight 165 --width 1.05 --ends round --radius 1 --bounce 7 --xheight .8` |
+| Caricature | `--weight 170 --width .92 --radius 1 --contrast .62 --flare -6 --bounce 4 --xheight .84` |
+| Post-apocalyptic | `--weight 170 --width .8 --corner cut --radius .35 --stencil --worn 5` |
+| Arcade | `--weight 150 --radius .9 --inline --slant 10` |
 
 **Give it something of its own.** The options alone make a clean, generic font. Change 3 to 6 letters that show up in the title: a JSON file with the lines of each one, passed in `--letters`. The format and all the starting letters are in `scripts/letters.py`; read only the ones to change.
 
@@ -88,7 +104,7 @@ It takes the mark from another letter of the same font when there is one; that l
 
 Each command writes `proof.html`. Turn it into an image and **look**, at large and at small size:
 
-- Do `ã` and `à` look different? Do `I`, `l` and `1`? Does `e` look like `a` or `o` in the heavy ones?
+- Do `ã` and `à` look different? Do `I`, `l` and `1`? Does `e` look like `a` or `o` in the heavy ones? Do `D` and `O`, or `U` and `V`, look the same after the effects?
 - Does any inside close up? Lower `--weight` or raise `--width`.
 - Is the spacing of `HHOHOO` and `nnonoo` even? Adjust `--space`.
 - Write the real title with `fontmaker.py proof FONT.ttf --text "Meu Título" --out DIR`.

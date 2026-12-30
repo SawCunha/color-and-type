@@ -71,14 +71,22 @@ Outros exemplos do que é conferido:
 
 ## 4. Criar uma fonte
 
-![Quatro fontes criadas pela font-maker: Faixa, Sucata, Letreiro e Blocos](docs/img/fontes.png)
+Terror, suspense, comédia, caricata, pós-apocalíptico, fliperama, pixel art ou o que o seu jogo pedir. Todas estas saíram da `font-maker`:
+
+![Oito fontes criadas pela font-maker, uma para cada gênero, cada uma com a frase que a pediu](docs/img/fontes.png)
 
 | Você tem | Peça |
 |---|---|
-| Uma ideia de título | "Cria uma fonte alta e estreita, de cartaz, com cantos redondos" |
+| Uma ideia de título | "Cria uma fonte de terror, escorrendo, para o título do meu jogo" |
 | Um jogo em pixel art | "Cria uma fonte em pixel para o meu jogo" |
 | A sua letra, no papel ou no tablet | "Quero transformar a minha letra em fonte" |
 | Uma fonte aberta sem o `ã` | "Completa os acentos desta fonte" |
+
+### Como ela é feita
+
+![As seis etapas: esqueleto, espessura, contorno, gotas, acento e espaço](docs/img/processo.png)
+
+Você descreve a ideia. A IA escolhe o ponto de partida pelo gênero, muda as letras do título, olha o resultado desenhado e corrige antes de entregar. Não há IA geradora de imagem: a fonte é desenhada por cálculo, e o mesmo comando sempre dá a mesma fonte.
 
 Sai um arquivo TTF com todos os acentos do português, o espaço entre as letras ajustado e uma página de prova. A fonte criada é sua: você decide se guarda os direitos ou se libera com licença aberta.
 
@@ -193,4 +201,4 @@ uv run package.py && uv run test_skills.py && uv run test_installer.py
 
 - **Cores:** as combinações são de Sanzo Wada. Os dados digitais vêm de projetos abertos com licença MIT: [dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations), [a-dictionary-of-color-combinations](https://github.com/Asia-Dev-Team/a-dictionary-of-color-combinations) e [sanzo-color](https://github.com/wassilyevich/sanzo-color). Licenças e estudos em [`sources.md`](skills/color-palette/references/sources.md).
 - **Fontes:** nomes e licenças vêm do [google/fonts](https://github.com/google/fonts); as medidas foram feitas aqui. O projeto não é ligado ao Google, e cada fonte tem a própria licença. Estudos em [`sources.md`](skills/typography/references/sources.md).
-- **Faixa, Sucata, Letreiro e Blocos** foram criadas pela `font-maker` e estão em [`docs/fonts`](docs/fonts), com licença aberta (OFL).
+- **Calafrio, Penumbra, Gargalhada, Narigudo, Sucata, Letreiro, Blocos e Faixa** foram criadas pela `font-maker` e estão em [`docs/fonts`](docs/fonts), com licença aberta (OFL).
