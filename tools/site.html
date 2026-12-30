@@ -65,6 +65,17 @@ section>.w>p,.lado>div>p{margin-top:1rem}
 .medida i b{position:absolute;inset:0 auto 0 0;background:var(--text)}
 .medida .ruim{font-weight:var(--weight-strong)}
 
+/* apps */
+.apps{list-style:none;margin:2.25rem 0 0;padding:0}
+.apps>li{display:grid;gap:1rem 2rem;padding:1.75rem 0;border-top:1.5px solid var(--border)}
+.apps h3+p{margin-top:.25rem}
+.apps .ad{margin:1rem 0 0;max-width:30rem}
+.ad>div{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 2.5rem;gap:.9rem;align-items:center;padding:.3rem 0;border:0}
+.ad dt{font:var(--weight-text) var(--text-body)/1.4 var(--font-text)}
+.ad dd:last-child{font-weight:var(--weight-strong);font-variant-numeric:tabular-nums;text-align:right}
+.tira{display:flex;height:2.4rem}.tira i{flex:1}
+.apps .peca{margin-top:.6rem}
+
 /* letra */
 .prova{display:grid;gap:clamp(2.5rem,6vw,4rem);margin-top:2.5rem}
 .par{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:1.25rem}
@@ -111,6 +122,7 @@ q{quotes:"“" "”"}
 @media(min-width:56rem){
  .lado{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:3rem}
  dl>div{grid-template-columns:15rem minmax(0,1fr)}
+ .apps>li{grid-template-columns:15rem minmax(0,1fr)}.ad>div{grid-template-columns:4.5rem minmax(0,1fr) 2.5rem}
  .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem}.ficha dl>div{grid-template-columns:11rem minmax(0,1fr)}
  .amostras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem}
 }
@@ -152,7 +164,13 @@ q{quotes:"“" "”"}
  </div>
 </div></section>
 
-<section id="letra"><div class="w">
+<section id="apps"><div class="w">
+ <h2>Já usado em três apps</h2>
+ <p>As cores destes apps foram conferidas com a skill, e as mudanças entraram nas versões de 30/12/2026. O número é a distância entre as duas cores mais parecidas: quanto maior, mais fácil de distinguir.</p>
+ <ul class="apps"><!--USOS--></ul>
+</div></section>
+
+<section class="jogo" id="letra"><div class="w">
  <h2>Na letra, três coisas que quase ninguém confere</h2>
  <div class="prova">
   <div><h3>O til</h3><p>Uma fonte pode ter o “ã” e ainda assim escrever “nào”. Olhamos o til de %FONTES% famílias, uma por uma.</p>
@@ -164,7 +182,7 @@ q{quotes:"“" "”"}
  </div>
 </div></section>
 
-<section class="criar" id="criar"><div class="w">
+<section id="criar"><div class="w">
  <h2>Crie a sua fonte</h2>
  <p>Terror, suspense, comédia ou o que o seu jogo pedir. As fontes abaixo foram feitas pela font-maker, cada uma a partir da frase embaixo do nome. Escreva o seu título para testar:</p>
  <label class="campo">Texto das amostras<input id="texto" value="Ação à meia-noite" maxlength="40" autocomplete="off"></label>
@@ -172,7 +190,7 @@ q{quotes:"“" "”"}
  <p class="fecho">Também dá para fotografar a sua letra em uma folha e transformá-la em fonte, ou completar o acento que falta em uma fonte aberta. Para texto longo, prefira uma fonte pronta.</p>
 </div></section>
 
-<section id="processo"><div class="w">
+<section class="jogo" id="processo"><div class="w">
  <h2>Como nasce uma fonte</h2>
  <p>Do pedido ao arquivo, com a Calafrio. As imagens saíram do mesmo script que gera a fonte, e o destaque mostra o que entrou em cada etapa.</p>
  <ol class="etapas"><!--PASSOS--></ol>
@@ -183,7 +201,7 @@ q{quotes:"“" "”"}
  <div class="cmd"><code>%RECEITA%</code><button type="button">Copiar</button></div>
 </div></section>
 
-<section class="jogo" id="skills"><div class="w">
+<section id="skills"><div class="w">
  <h2>Como usar cada skill</h2>
  <p>Escreva o pedido como está abaixo, com as suas palavras. O agente escolhe a skill sozinho; se ele não chamar, comece a frase com o nome dela, como /font-maker.</p>
  <dl class="usos">

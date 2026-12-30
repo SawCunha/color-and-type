@@ -1,8 +1,8 @@
 # Instala uv, Python e o conjunto de skills de cores em um projeto. Windows.
 #   Dentro da pasta do projeto, sem baixar nada antes:
-#     irm https://github.com/SawCunha/skill-cores/releases/latest/download/install.ps1 | iex
+#     irm https://github.com/SawCunha/color-and-type/releases/latest/download/install.ps1 | iex
 #   Repositorio privado, com o GitHub CLI e login feito:
-#     gh release download --repo SawCunha/skill-cores --pattern install.ps1 --output - | Out-String | iex
+#     gh release download --repo SawCunha/color-and-type --pattern install.ps1 --output - | Out-String | iex
 #   Com opcoes:   & ([scriptblock]::Create((irm URL_ACIMA))) --para claude
 #   Com o arquivo ja baixado:   powershell -ExecutionPolicy Bypass -File install.ps1 PASTA [opcoes]
 # Instala sempre a ultima versao publicada, mesmo rodando de um clone.
@@ -21,7 +21,7 @@ function Instalar-SkillCores([string]$Aqui, [object[]]$Opcoes) {
         else {
             if ($versao -and $versao -notmatch '^v\d+\.\d+\.\d+$') { throw 'SKILL_CORES_VERSAO precisa ser uma versao publicada, como v1.0.0.' }
             [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-            $repo = 'SawCunha/skill-cores'
+            $repo = 'SawCunha/color-and-type'
             $url = if ($env:SKILL_CORES_PACOTE) { $env:SKILL_CORES_PACOTE }
                    elseif ($versao) { "https://github.com/$repo/releases/download/$versao/skill-cores.zip" }
                    else { "https://github.com/$repo/releases/latest/download/skill-cores.zip" }

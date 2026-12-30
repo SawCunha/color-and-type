@@ -1,9 +1,9 @@
 #!/bin/sh
 # Instala uv, Python e o conjunto de skills de cores em um projeto. Linux e macOS.
 #   Dentro da pasta do projeto, sem baixar nada antes:
-#     curl -fsSL https://github.com/SawCunha/skill-cores/releases/latest/download/install.sh | sh
+#     curl -fsSL https://github.com/SawCunha/color-and-type/releases/latest/download/install.sh | sh
 #   Repositório privado, com o GitHub CLI e login feito:
-#     gh release download --repo SawCunha/skill-cores --pattern install.sh --output - | sh
+#     gh release download --repo SawCunha/color-and-type --pattern install.sh --output - | sh
 #   Com opções:   ... | sh -s -- --para claude
 #   Com o arquivo já baixado:   sh install.sh PASTA [opções]      sh install.sh --help
 # Instala sempre a última versão publicada, mesmo rodando de um clone.
@@ -18,7 +18,7 @@ baixar() { # URL DESTINO
 
 # O pacote de uma versão publicada. Sem acesso aberto (repositório privado), usa o login do GitHub CLI.
 baixar_versao() { # VERSAO DESTINO
-  repo=SawCunha/skill-cores
+  repo=SawCunha/color-and-type
   if [ -n "$1" ]; then url=https://github.com/$repo/releases/download/$1/skill-cores.tar.gz
   else url=https://github.com/$repo/releases/latest/download/skill-cores.tar.gz; fi
   baixar "$url" "$2" 2>/dev/null && return 0

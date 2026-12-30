@@ -2,9 +2,9 @@
 
 Seis skills para o seu agente de código escolher, testar e criar cores e fontes. Funcionam com Claude Code, OpenCode e Antigravity. Você pede em português comum; elas mostram opções, medem e entregam os arquivos.
 
-**[Veja funcionando no site](https://sawcunha.github.io/skill-cores/)**, feito com as próprias skills, inclusive a fonte dos títulos.
+**[Veja funcionando no site](https://sawcunha.github.io/color-and-type/)**, feito com as próprias skills, inclusive a fonte dos títulos.
 
-[![Página de exemplos, com o título sobre azul claro e as cores da combinação em faixas](docs/img/site.png)](https://sawcunha.github.io/skill-cores/)
+[![Página de exemplos, com o título sobre azul claro e as cores da combinação em faixas](docs/img/site.png)](https://sawcunha.github.io/color-and-type/)
 
 **Ir direto para:** [instalar](#1-instalar) · [as skills](#2-as-6-skills) · [exemplos](#3-exemplos) · [criar uma fonte](#4-criar-uma-fonte) · [escolhas do projeto](#5-as-escolhas-ficam-no-projeto) · [detalhes](#6-detalhes-da-instalação) · [limites](#8-limites)
 
@@ -15,13 +15,13 @@ Abra o terminal **na pasta do projeto** e rode:
 **Linux e macOS**
 
 ```bash
-curl -fsSL https://github.com/SawCunha/skill-cores/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/SawCunha/color-and-type/releases/latest/download/install.sh | sh
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://github.com/SawCunha/skill-cores/releases/latest/download/install.ps1 | iex
+irm https://github.com/SawCunha/color-and-type/releases/latest/download/install.ps1 | iex
 ```
 
 Ele cuida do uv e do Python, acha a raiz do projeto, pergunta para quais agentes instalar e copia as skills. Baixa sempre a **última versão publicada**. Para atualizar, rode de novo.
@@ -68,6 +68,16 @@ Outros exemplos do que é conferido:
 - **O acento na maiúscula.** Em título apertado, o `Ç` de uma linha bate no `Á` da linha de baixo. A altura de linha é calculada para cada fonte.
 - **O número que muda.** Se os algarismos têm larguras diferentes, o contador treme. A lista diz quais fontes não têm esse problema.
 - **O tamanho no jogo.** O mínimo de TV, PC e Steam Deck é convertido para cada fonte, porque 24 px de uma não é igual a 24 px de outra.
+
+### Apps que já usaram
+
+As cores destes apps foram conferidas com a skill, e as mudanças entraram nas versões de 30/12/2026. O número é a distância entre as duas cores mais parecidas, no pior tipo de visão. Abaixo de 12, o par precisa também de texto ou forma.
+
+| App | O que mudou | Antes | Depois |
+|---|---|---|---|
+| [Cuidado Todo Dia](https://cuidadotododia.sawcunhaos.com.br) | Selos de gravidade com degraus maiores, e turnos do dia com a combinação 294 | 8 | 15 |
+| [Riscaí](https://riscai.sawcunhaos.com.br/) | No escuro, "Subiu" mais longe da cor de erro | 4 | 9 |
+| [Fucim](https://fucim.sawcunhaos.com.br) | No escuro, cada bicho com um tom próprio | 4 | 6 |
 
 ## 4. Criar uma fonte
 
@@ -122,11 +132,11 @@ No `CLAUDE.md` e no `AGENTS.md` entra só um bloco marcado. No `.gitignore`, dua
 Sem opções, ele pergunta. Para já dizer tudo, ponha as opções no fim:
 
 ```bash
-curl -fsSL https://github.com/SawCunha/skill-cores/releases/latest/download/install.sh | sh -s -- --para claude,agy
+curl -fsSL https://github.com/SawCunha/color-and-type/releases/latest/download/install.sh | sh -s -- --para claude,agy
 ```
 
 ```powershell
-& ([scriptblock]::Create((irm https://github.com/SawCunha/skill-cores/releases/latest/download/install.ps1))) --para claude,agy
+& ([scriptblock]::Create((irm https://github.com/SawCunha/color-and-type/releases/latest/download/install.ps1))) --para claude,agy
 ```
 
 | Opção | Faz |
@@ -142,13 +152,13 @@ Skill que você editou vai para `.skill-cores/previous/`, nunca é apagada. Para
 
 **Outros jeitos de instalar:**
 
-- **App do Claude** (web, celular ou computador): baixe [`color-palette.skill`](https://github.com/SawCunha/skill-cores/releases/latest/download/color-palette.skill), que traz as quatro de cores em uma, [`typography.skill`](https://github.com/SawCunha/skill-cores/releases/latest/download/typography.skill) e [`font-maker.skill`](https://github.com/SawCunha/skill-cores/releases/latest/download/font-maker.skill). Se você tem a `wada-palettes` antiga ali, apague-a.
-- **Plugin do Claude Code**, para todos os projetos: `/plugin install color --marketplace SawCunha/skill-cores`. Lê o repositório, não a versão publicada. Escolha o plugin ou o instalador, não os dois.
-- **`npx skills`**: `npx skills add SawCunha/skill-cores -a claude-code -a opencode -a antigravity`
+- **App do Claude** (web, celular ou computador): baixe [`color-palette.skill`](https://github.com/SawCunha/color-and-type/releases/latest/download/color-palette.skill), que traz as quatro de cores em uma, [`typography.skill`](https://github.com/SawCunha/color-and-type/releases/latest/download/typography.skill) e [`font-maker.skill`](https://github.com/SawCunha/color-and-type/releases/latest/download/font-maker.skill). Se você tem a `wada-palettes` antiga ali, apague-a.
+- **Plugin do Claude Code**, para todos os projetos: `/plugin install color --marketplace SawCunha/color-and-type`. Lê o repositório, não a versão publicada. Escolha o plugin ou o instalador, não os dois.
+- **`npx skills`**: `npx skills add SawCunha/color-and-type -a claude-code -a opencode -a antigravity`
 
 As quatro de cores usam o mesmo script, que fica na `color-palette`, então instale-as juntas. A `typography` e a `font-maker` funcionam sozinhas.
 
-**Junto com as [skills de jogo](https://github.com/SawCunha/skills-jogo):** a partir da 1.4.1, o instalador delas já traz as de cores. Para ter também a `typography` e a `font-maker`, rode o instalador daqui.
+**Junto com as [skills de jogo](https://github.com/SawCunha/game-production-skills):** a partir da 1.4.1, o instalador delas já traz as de cores. Para ter também a `typography` e a `font-maker`, rode o instalador daqui.
 
 ## 7. Usar os scripts direto
 

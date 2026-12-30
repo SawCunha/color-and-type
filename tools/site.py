@@ -7,7 +7,7 @@
 import importlib.util, json, pathlib, subprocess, sys, tempfile
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
-DOCS, REPO = RAIZ / "docs", "SawCunha/skill-cores"
+DOCS, REPO = RAIZ / "docs", "SawCunha/color-and-type"
 sys.dont_write_bytecode = True
 
 
@@ -130,6 +130,31 @@ processo = json.loads((RAIZ / "tools/processo.json").read_text(encoding="utf-8")
 anton = typo.find("Anton")
 
 
+# Apps que passaram pela conferência de cores em 30/12/2026. As cores vêm dos commits de cada um:
+# Riscai c26e208, CuidadoTodoDia 089a2a3, Fucim bfd9464. O número é sempre o pior par, em visão comum e três tipos de daltonismo
+APPS = [("Cuidado Todo Dia", "https://cuidadotododia.sawcunhaos.com.br", "Registro de pressão, glicemia, peso e remédios",
+         "Os selos que dizem a gravidade da medida estavam parecidos demais entre si. Os turnos do dia passaram a usar a combinação 294.",
+         "Selos vizinhos", ["#c9f4db", "#f8e186", "#fdb677", "#ed8c80", "#901211"], ["#ddf8e8", "#efcd45", "#de8639", "#a9231e", "#540002"], ""),
+        ("Riscaí", "https://riscai.sawcunhaos.com.br/", "Lista de compras de mercado",
+         "No tema escuro, o carrinho quase sumia na lista, e “Subiu” se confundia com a cor de erro.",
+         "“Subiu” e erro", ["#f3b562", "#ffa08f"], ["#fed080", "#ffa08f"], "Ainda abaixo de 12, por isso o aviso também vem escrito."),
+        ("Fucim", "https://fucim.sawcunhaos.com.br", "O diário dos bichos da casa",
+         "No tema escuro, os cartões de dois bichos podiam parecer da mesma cor. Cada um ganhou um tom escolhido à mão.",
+         "Os dois cartões mais parecidos", ["#503d01", "#003454", "#4f2600", "#1e4c30", "#474057", "#452936"], ["#574100", "#003f7c", "#522400", "#053b2c", "#362251", "#70264f"], "Ainda abaixo de 12, por isso cada cartão traz o nome do bicho.")]
+
+
+def usos():
+    def pior(cores, vizinhos):
+        pares = zip(cores, cores[1:]) if vizinhos else ((a, b) for i, a in enumerate(cores) for b in cores[i + 1:])
+        return round(min(wada.worst(a, b)[0] for a, b in pares))
+    tira = lambda cs: '<span class="tira" aria-hidden="true">' + "".join(f'<i style="background:{c}"></i>' for c in cs) + "</span>"
+    h = ""
+    for nome, url, oque, conta, par, antes, depois, nota in APPS:
+        v = par == "Selos vizinhos"
+        h += f"""<li><div><h3><a href="{url}">{nome}</a></h3><p>{oque}.</p></div><div><p>{conta}</p><dl class="ad"><div><dt>Antes</dt><dd>{tira(antes)}</dd><dd>{pior(antes, v)}</dd></div><div><dt>Depois</dt><dd>{tira(depois)}</dd><dd>{pior(depois, v)}</dd></div></dl><p class="peca">{par}, no pior tipo de visão. {nota}</p></div></li>"""
+    return h
+
+
 def etapas(p):
     """As seis etapas em SVG. A cor de destaque marca o que entrou em cada uma."""
     w, marca = p["largura"], 'fill="var(--primary-ui)"'
@@ -155,7 +180,7 @@ ficha = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in [
 receita = "fontmaker.py strokes --name Calafrio " + CRIADAS[0][2].split(" ", 1)[1]
 pagina = (RAIZ / "tools/site.html").read_text(encoding="utf-8")
 for k, v in {"/*FONTES*/": css, "/*RAIZ*/": raiz, "/*DADOS*/": json.dumps(dados, ensure_ascii=False, separators=(",", ":")), "%REPO%": REPO, "%NOME%": REPO.split("/")[1], "%SPAN%": f"{anton['span']:.2f}", "%SPANV%": f"{anton['span']:.2f}".replace(".", ","),
-             "%FONTES%": str(len(typo.FONTS)), "<!--PASSOS-->": passo, "<!--FICHA-->": ficha, "%RECEITA%": receita}.items():
+             "%FONTES%": str(len(typo.FONTS)), "<!--USOS-->": usos(), "<!--PASSOS-->": passo, "<!--FICHA-->": ficha, "%RECEITA%": receita}.items():
     pagina = pagina.replace(k, v)
 DOCS.mkdir(exist_ok=True)
 (DOCS / "index.html").write_text(pagina, encoding="utf-8")
