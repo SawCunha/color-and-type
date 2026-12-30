@@ -42,6 +42,7 @@ fontmaker.py strokes --name "Calafrio" --author "Ana" --weight 128 --width .8 --
 | `--ends round` | Soft ends, friendly |
 | `--contrast` | Horizontal strokes against vertical ones: 0.6 elegant, 1.3 strange, western |
 | `--stencil`, `--inline`, `--worn 1-10`, `--slant` | Stencil bridges, a line inside, scratches, tilt |
+| `--worn-size 0.5-3` | Size of each scratch. At 1 they vanish in small text: 1.1 for titles, 1.7 for menus, 2.2 for lines and numbers. Make one cut per use, and look at each in its real size |
 | `--slice` | A blade through the letters, and the top half slips |
 | `--rough 1-10`, `--drip 1-10` | Uneven border; drops running down |
 | `--bounce 1-10` | Each letter tilts and jumps a little |

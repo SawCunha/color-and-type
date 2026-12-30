@@ -2,6 +2,10 @@
 
 Cada versão publicada tem um trecho aqui. O GitHub Actions usa esse trecho na página da versão.
 
+## 1.2.0 (2026-12-30)
+
+- **`font-maker`: tamanho do desgaste.** Com `--worn-size`, as falhas da letra gasta ficam maiores e em menor número, e aparecem também em texto pequeno. Sem a opção, nada muda nas fontes que você já fez.
+
 ## 1.1.0 (2026-12-30)
 
 - **Skill nova `typography`**, para jogos, sites e apps: sugere pares de fontes, compara desenhados lado a lado, monta os tamanhos e confere o arquivo da fonte.
