@@ -41,7 +41,7 @@ INICIO, FIM = "<!-- skill-cores:inicio -->", "<!-- skill-cores:fim -->"
 BLOCO = f"""{INICIO}
 ## Color and typography skills
 For any work that chooses, changes or tests colors, load the skill for it before acting: `color-palette` finds a combination, `color-game` applies it to a game, `color-site` to a site or app, `color-check` tests colors or a screenshot.
-For fonts, text sizes, subtitles or the license of a font, load `typography`.
+For fonts, text sizes, subtitles or the license of a font, load `typography`. To create a font or add missing accents, `font-maker`.
 The palette and fonts already chosen for this project are in `.skill-cores/config.toml`. Do not replace them unless the user asks.
 {FIM}
 """

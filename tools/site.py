@@ -29,7 +29,13 @@ def roda(script, *args):
 
 # Combinação, cor que toma conta da abertura e de onde ela vem
 CARTOES = [("v2-32", "Pale King's Blue", "junho"), ("v2-131", "Yellow Ocher", "roupas e acessórios"), ("145", "Citron Yellow", "volume 1"), ("v2-186", "Grenadine Pink", "livros e cartazes")]
-PARES = [("Big Shoulders Display", "Hanken Grotesk"), ("Young Serif", "Nunito"), ("Pixelify Sans", "Figtree")]
+# Fontes criadas pela font-maker para este site: nome, opções e o pedido que levaria a elas
+CRIADAS = [("Faixa", "strokes --weight 128 --width .66 --radius .95 --contrast .8 --xheight .76", "Cria uma fonte alta e estreita, de cartaz, com cantos redondos"),
+           ("Sucata", "strokes --weight 170 --width .8 --corner cut --radius .35 --stencil --worn 5", "Cria uma fonte pesada e gasta, de estêncil, para um jogo pós-apocalíptico"),
+           ("Letreiro", "strokes --weight 150 --radius .9 --inline --slant 10", "Cria uma fonte inclinada, com uma linha por dentro, como letreiro de fliperama"),
+           ("Blocos", "pixel", "Cria uma fonte em pixel para o meu jogo")]
+arq = lambda nome: str(DOCS / "fonts" / f"{nome}.ttf")
+PARES = [(arq("Faixa"), "Hanken Grotesk"), ("Young Serif", "Nunito"), (arq("Blocos"), "Figtree")]
 JOGO = [("194", "vivid", "Combinação 194"), ("v2-103", "print", "Combinação v2-103")]
 CHUTE = {"scene": "#33413a", "player": "#3f7d3a", "danger": "#c0392b", "pickup": "#8a7a1f"}
 VISTAS = {"normal": "Visão comum", "protan": "Protanopia", "deutan": "Deuteranopia", "tritan": "Tritanopia", "gray": "Sem cor"}
@@ -51,14 +57,14 @@ def cartoes(tmp):
 def tipos(tmp):
     saida = []
     for t, b in PARES:
-        roda("typography/scripts/typo.py", "build", "--title", t, "--text", b, "--mode", "site", "--ratio", "1.3", "--out", tmp / typo.slug({"name": t}))
-        css = (tmp / typo.slug({"name": t}) / "typography.css").read_text(encoding="utf-8")
+        roda("typography/scripts/typo.py", "build", "--title", t, "--text", b, "--mode", "site", "--ratio", "1.3", "--out", tmp / ("t" + str(len(saida))))
+        css = (tmp / ("t" + str(len(saida))) / "typography.css").read_text(encoding="utf-8")
         v = {}
         for linha in css.split(":root {")[1].split("\n}")[0].splitlines():
             if linha.strip().startswith("--"):
                 k, x = linha.strip()[2:].split(": ", 1)
                 v[k] = x.split(";")[0]
-        saida.append({"nome": f"{t} com {b}", "v": v})
+        saida.append({"nome": f"{typo.find(t)['name']} com {b}", "v": v})
     return saida
 
 
@@ -84,14 +90,20 @@ def cenas(tmp):
 
 def fontes():
     """Cada família em WOFF2, com a licença. As de nome reservado vão inteiras."""
+    (DOCS / "fonts").mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
-        for a, b in [*PARES, ("Orbitron", "Oxanium"), ("Anton", "Teko")]:
+        for nome, op, _ in CRIADAS:
+            subprocess.run(["uv", "run", "-q", str(RAIZ / "skills/font-maker/scripts/fontmaker.py"), *op.split(), "--name", nome, "--author", "SawCunha", "--license", "ofl", "--out", str(t / nome)], check=True, capture_output=True)
+            pathlib.Path(arq(nome)).write_bytes((t / nome / f"{nome}-Regular.ttf").read_bytes())
+        for a, b in [*PARES, (arq("Sucata"), arq("Letreiro")), ("Orbitron", "Oxanium"), ("Anton", "Teko")]:
             roda("typography/scripts/typo.py", "build", "--title", a, "--text", b, "--mode", "site", "--out", t, "--download")
             subprocess.run(["sh", str(t / "woff2.sh")], check=True, capture_output=True)
-        (DOCS / "fonts").mkdir(parents=True, exist_ok=True)
         for f in [*(t / "woff2").glob("*.woff2"), *(t / "fonts").glob("*.txt")]:
             (DOCS / "fonts" / f.name).write_bytes(f.read_bytes())
+        ofl = (DOCS / "fonts/YoungSerif-OFL.txt").read_text(encoding="utf-8").replace("\r\n", "\n")
+        nossas = "Copyright 2026 SawCunha (https://github.com/SawCunha), fonts " + ", ".join(n for n, _, _ in CRIADAS) + "\n\n"
+        (DOCS / "fonts/Fontes-criadas-OFL.txt").write_text(nossas + ofl[ofl.index("This Font Software is licensed"):], encoding="utf-8", newline="\n")
 
 
 if "--fontes" in sys.argv:
@@ -99,12 +111,13 @@ if "--fontes" in sys.argv:
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)
     dados = {"cartoes": cartoes(t), "tipos": tipos(t), "cenas": cenas(t), "vistas": VISTAS}
-usadas = [typo.find(n) for par in PARES for n in par] + [typo.find(n) for n in ("Orbitron", "Oxanium", "Anton", "Teko")]
+usadas = [typo.find(n) for par in PARES for n in par] + [typo.find(n) for n in (arq("Sucata"), arq("Letreiro"), "Orbitron", "Oxanium", "Anton", "Teko")]
 css = typo.faces(usadas, "fonts/", "woff2") + "".join(typo.fallback(f) for f in usadas[:6])
 var = lambda d: "".join(f"--{k}:{x};" for k, x in d.items())
 c0 = dados["cartoes"][0]
 lider = f"--lead:{c0['cores'][0][1]};--on-lead:{c0['cores'][0][2]};"
 raiz = f":root{{{lider}{var(c0['claro'])}{var(dados['tipos'][0]['v'])}}}@media(prefers-color-scheme:dark){{:root{{{var(c0['escuro'])}}}}}"
+dados["criadas"] = [{"nome": n, "op": f"fontmaker.py {o}", "pedido": q} for n, o, q in CRIADAS]
 anton = typo.find("Anton")
 pagina = (RAIZ / "tools/site.html").read_text(encoding="utf-8")
 for k, v in {"/*FONTES*/": css, "/*RAIZ*/": raiz, "/*DADOS*/": json.dumps(dados, ensure_ascii=False, separators=(",", ":")), "%REPO%": REPO, "%NOME%": REPO.split("/")[1], "%SPAN%": f"{anton['span']:.2f}", "%SPANV%": f"{anton['span']:.2f}".replace(".", ","),

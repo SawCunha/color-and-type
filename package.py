@@ -9,7 +9,8 @@
 
   dist/skill-cores.zip e .tar.gz    o conjunto inteiro, com o instalador
   dist/color-palette.skill          as quatro skills de cores em uma, para o app do Claude
-  dist/typography.skill             a de tipografia, para o app do Claude
+  dist/typography.skill             escolher e medir fontes, para o app do Claude
+  dist/font-maker.skill             criar fontes, para o app do Claude
   dist/NOTES.md                     o trecho desta versão no CHANGELOG.md
   dist/SHA256SUMS                   para conferir o que foi baixado
 

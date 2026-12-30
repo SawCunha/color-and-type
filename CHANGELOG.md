@@ -7,6 +7,7 @@ Cada versão publicada tem um trecho aqui. O GitHub Actions usa esse trecho na p
 - **Skill nova `typography`**, para jogos, sites e apps: sugere pares de fontes, compara desenhados lado a lado, monta os tamanhos e confere o arquivo da fonte.
 - **117 famílias abertas medidas uma a uma:** acentos do português, licença, largura dos números, altura das letras e altura de linha para `Á` e `Ç` não encostarem na linha de cima.
 - Para site: CSS, Tailwind, comandos para gerar WOFF2 e fonte reserva que não faz a página pular. Para jogo: tamanho mínimo em PC, TV e Steam Deck convertido para cada fonte, legenda, escala para Unity e Unreal e créditos das licenças.
+- **Skill nova `font-maker`**, que cria fontes: de título, em pixel, da sua letra em uma foto, e completa acentos que faltam em fontes abertas. Sai um TTF com todos os acentos do português e espaço ajustado entre as letras.
 - **Site com exemplos**, em `docs/`: troca de cores e fontes ao vivo e uma cena de jogo vista por quem é daltônico.
 - `.skill-cores/config.toml` ganhou `[type]`. Quem já tem o arquivo não perde nada: a IA acrescenta a parte nova quando você aprovar uma fonte.
 - Remover a instalação apaga o arquivo de escolhas quando ele está vazio, mesmo se foi criado por outra versão.

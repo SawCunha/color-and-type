@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "color",
-      "description": "Escolhe, aplica e testa cores e fontes em jogos, sites e apps.",
+      "description": "Escolhe, aplica e testa cores e fontes em jogos, sites e apps, e cria fontes novas.",
       "source": "./",
       "strict": false,
       "homepage": "https://github.com/SawCunha/skill-cores"

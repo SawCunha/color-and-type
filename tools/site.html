@@ -27,7 +27,7 @@ button{font:inherit;font-size:max(16px,1em);color:inherit;cursor:pointer}
 .topo{display:flex;justify-content:space-between;gap:1rem;font-weight:var(--weight-strong)}
 .capa a{color:inherit}
 .capa h1{font-size:clamp(3.3rem,1.2rem + 10.5vw,10.5rem);line-height:max(1.06,calc(var(--leading-h1) - .16));margin:clamp(2.5rem,8vw,6rem) 0 1.5rem;max-width:13ch}
-[data-tipo="2"] .capa h1{font-size:clamp(2.3rem,1rem + 6vw,5.6rem)}[data-tipo="1"] .capa h1{font-size:clamp(2.4rem,1rem + 6.2vw,6rem)}
+[data-tipo="2"] .capa h1{font-size:clamp(2.4rem,1rem + 6.4vw,6rem)}[data-tipo="1"] .capa h1{font-size:clamp(2.4rem,1rem + 6.2vw,6rem)}
 .capa p{font-size:var(--text-lead);line-height:var(--leading-lead)}
 .faixas{list-style:none;margin:0;padding:0}
 .faixas li{transition:background-color .35s,color .35s;padding:.7rem 0}
@@ -75,6 +75,15 @@ figcaption{margin-top:.55rem;color:var(--text-muted)}
 .alt{font-family:Anton,sans-serif;font-size:clamp(2.1rem,1.6rem + 2vw,3rem)}
 .num{font-size:2.6rem;line-height:1.15;text-align:left}.num span{display:block}
 
+/* criar */
+.criar{background:var(--surface)}
+.campo{display:block;margin-top:2rem;font-weight:var(--weight-strong)}
+.campo input{display:block;width:100%;margin-top:.5rem;padding:.8rem 1rem;font:var(--weight-text) var(--text-lead)/1.4 var(--font-text);color:var(--text);background:var(--surface-overlay);border:1.5px solid var(--border);border-radius:0}
+.amostras{list-style:none;margin:1rem 0 0;padding:0}
+.amostras li{padding:1.75rem 0;border-top:1.5px solid var(--border)}
+.amostras .g{font-size:clamp(2.4rem,1.2rem + 5vw,5rem);line-height:1.25;overflow-wrap:anywhere;min-height:1.25em}
+.amostras p{margin-top:.6rem;max-width:none}.amostras p+p{color:var(--text-muted);margin-top:.2rem}
+
 /* skills */
 dl{margin:2.25rem 0 0}
 dl>div{display:grid;gap:.35rem 2rem;padding:1.4rem 0;border-top:1.5px solid var(--border)}
@@ -97,7 +106,7 @@ q{quotes:"“" "”"}
 <header class="capa"><div class="w">
  <div class="topo"><span>%NOME%</span><a href="https://github.com/%REPO%">GitHub</a></div>
  <h1>Cor e letra que funcionam na tela</h1>
- <p>Cinco skills para o seu agente de código escolher, aplicar e testar cores e fontes em jogos, sites e apps. Você pede em português; ele mostra opções, mede e entrega os arquivos.</p>
+ <p>Seis skills para o seu agente de código escolher, testar e criar cores e fontes para jogos, sites e apps. Você pede em português; ele mostra opções, mede e entrega os arquivos.</p>
 </div></header>
 <ul class="faixas" id="faixas" aria-label="Outras cores desta combinação"></ul>
 <div class="troca"><div class="w">
@@ -140,8 +149,16 @@ q{quotes:"“" "”"}
  </div>
 </div></section>
 
+<section class="criar" id="criar"><div class="w">
+ <h2>Crie a sua fonte</h2>
+ <p>As quatro abaixo foram feitas pela font-maker, com todos os acentos do português. A Faixa é a que está nos títulos desta página. Escreva o nome do seu jogo ou da sua marca:</p>
+ <label class="campo">Texto das amostras<input id="texto" value="Ação à meia-noite" maxlength="40" autocomplete="off"></label>
+ <ul class="amostras" id="amostras"></ul>
+ <p>Também dá para fotografar a sua letra em uma folha e transformá-la em fonte, ou completar o acento que falta em uma fonte aberta. Para texto longo, prefira uma fonte pronta.</p>
+</div></section>
+
 <section id="skills"><div class="w">
- <h2>As cinco skills</h2>
+ <h2>As seis skills</h2>
  <p>O agente escolhe sozinho a skill certa para o pedido. Se preferir, chame pelo nome.</p>
  <dl>
   <div><dt>color-palette</dt><dd><p>Acha a combinação por clima, cor, estação ou tema, entre as 581 dos dois livros de Sanzo Wada.</p><p class="peca"><q>Quero uma paleta calma que combine com #6b2d5c</q></p></dd></div>
@@ -149,14 +166,15 @@ q{quotes:"“" "”"}
   <div><dt>color-site</dt><dd><p>Monta o tema claro e o escuro em CSS e Tailwind, com o contraste de cada texto conferido.</p><p class="peca"><q>Faz o tema escuro com a cor da minha marca</q></p></dd></div>
   <div><dt>color-check</dt><dd><p>Testa cores que já existem ou uma imagem da tela, incluindo daltonismo.</p><p class="peca"><q>Dá para distinguir o inimigo da sucata nesta imagem?</q></p></dd></div>
   <div><dt>typography</dt><dd><p>Compara fontes lado a lado, monta os tamanhos e confere acento e licença do arquivo.</p><p class="peca"><q>Que fonte usar no jogo? Vai rodar no Steam Deck</q></p></dd></div>
+  <div><dt>font-maker</dt><dd><p>Cria fonte de título, em pixel ou da sua letra, e completa acentos que faltam.</p><p class="peca"><q>Cria uma fonte gasta e pesada para o título do jogo</q></p></dd></div>
  </dl>
 </div></section>
 </main>
 
 <footer class="fim"><div class="w">
  <h2>O que ainda não foi testado</h2>
- <ul><li>Os arquivos para Unity, Unreal, Krita e Aseprite não foram abertos dentro desses programas.</li><li>A simulação de daltonismo não substitui um teste com pessoas daltônicas.</li><li>Clima de cor e par de fontes são sugestões de gosto. A decisão é sua.</li></ul>
- <p>Esta página foi feita com as skills: cores, medidas e tamanhos saíram dos scripts. Combinações de Sanzo Wada; os dados e as licenças estão no <a href="https://github.com/%REPO%#8-créditos">repositório</a>. Fontes com licença aberta, <a href="https://github.com/%REPO%/tree/main/docs/fonts">junto dos arquivos</a>.</p>
+ <ul><li>Os arquivos para Unity, Unreal, Krita e Aseprite não foram abertos dentro desses programas.</li><li>A simulação de daltonismo não substitui um teste com pessoas daltônicas.</li><li>A leitura da foto da sua letra só foi testada com uma foto simulada.</li><li>Clima de cor e par de fontes são sugestões de gosto. A decisão é sua.</li></ul>
+ <p>Esta página foi feita com as skills: as cores, os tamanhos e a fonte dos títulos saíram dos scripts. Combinações de Sanzo Wada; os dados e as licenças estão no <a href="https://github.com/%REPO%#créditos">repositório</a>. Fontes com licença aberta, <a href="https://github.com/%REPO%/tree/main/docs/fonts">junto dos arquivos</a>.</p>
 </div></footer>
 <p class="oculto" role="status" id="aviso"></p>
 
@@ -179,6 +197,9 @@ botoes($('#cores'),D.cartoes.map((c,i)=>[i,`<span class="mini" aria-hidden="true
 botoes($('#fontes'),D.tipos.map((t,i)=>[i,t.nome]),'tipo',letra);
 botoes($('#paletas'),D.cenas.map((c,i)=>[i,c.nome]),'pal',cena);
 botoes($('#visoes'),Object.entries(D.vistas),'vis',cena);
+$('#amostras').innerHTML=D.criadas.map(c=>`<li><div class="g" style="font-family:'${c.nome}'"></div><p><strong>${c.nome}</strong>: <q>${c.pedido}</q></p></li>`).join('');
+const digita=()=>document.querySelectorAll('.g').forEach(g=>g.textContent=$('#texto').value||'Ação à meia-noite');
+$('#texto').oninput=digita;digita();
 escuro.addEventListener('change',pinta);pinta();letra();cena();
 document.querySelectorAll('.cmd button').forEach(b=>b.onclick=async()=>{const c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copiado';$('#aviso').textContent='Copiado'}catch{getSelection().selectAllChildren(c);b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',2000)});
 </script>

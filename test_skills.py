@@ -9,6 +9,7 @@ import os
 import pathlib
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -63,6 +64,78 @@ class Padrao(unittest.TestCase):
             self.assertLessEqual(set(re.findall(r"`(color-[a-z]+)`", t)), set(SKILLS))
         fontes = (S / "color-palette/references/sources.md").read_text(encoding="utf-8")
         self.assertGreaterEqual(fontes.count("Permission is hereby granted"), 1, "as licenças dos dados acompanham as skills")
+
+
+@unittest.skipUnless(shutil.which("uv"), "precisa do uv, que baixa as bibliotecas")
+class CriarFonte(unittest.TestCase):
+    FM = S / "font-maker/scripts/fontmaker.py"
+
+    def fm(self, *args, em, ok=True, script=None):
+        r = subprocess.run(["uv", "run", "-q", str(script or self.FM), *map(str, args)], cwd=em, capture_output=True, env={**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"})
+        saida = r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
+        self.assertEqual(r.returncode == 0, ok, saida)
+        self.assertNotIn("Traceback", saida)
+        return saida
+
+    def confere(self, ttf):
+        """O arquivo tem todo acento, algarismos iguais e til diferente de crase."""
+        saida = roda("check", ttf, script=TYPO)
+        self.assertIn("every Portuguese accent", saida)
+        self.assertIn("digits have the same width", saida)
+
+    def test_exemplos_e_erros(self):
+        texto = (S / "font-maker/SKILL.md").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as t:
+            feitas = 0
+            for linha in re.findall(r"^fontmaker\.py (strokes|pixel|template)( .+)$", texto, re.M):
+                self.fm(linha[0], *shlex.split(linha[1], comments=True), em=t)
+                feitas += 1
+            self.assertGreaterEqual(feitas, 5)
+            ttfs = list(pathlib.Path(t).rglob("*.ttf"))
+            self.assertEqual(len(ttfs), feitas - 1)
+            for f in ttfs:
+                with self.subTest(f.name):
+                    self.confere(f)
+            pathlib.Path(t, "l.json").write_text(re.search(r"```json\n(.*?)```", texto, re.S)[1], encoding="utf-8")
+            self.fm("strokes", "--name", "Mudada", "--letters", "l.json", "--out", "m", em=t)
+            pathlib.Path(t, "p.txt").write_text(re.search(r"```text\n(.*?)```", texto, re.S)[1], encoding="utf-8")
+            self.fm("pixel", "--name", "Mudada", "--drawing", "p.txt", "--bold", "--wide", "--out", "p", em=t)
+            pathlib.Path(t, "ruim.txt").write_text("A ### #\n", encoding="utf-8")
+            self.assertIn("different lengths", self.fm("pixel", "--name", "X", "--drawing", "ruim.txt", "--out", "x", em=t, ok=False))
+            self.assertIn("drawings found", self.fm("trace", "letter-sheet.png", "--name", "X", "--out", "x", em=t, ok=False))
+            self.assertIn("No open license", self.fm("complete", next(f for f in ttfs if "Faixa" in f.name), "--name", "X", "--out", "x", em=t, ok=False))
+            self.fm("strokes", "--name", "Livre", "--license", "ofl", "--out", "l", em=t)
+            self.assertIn("already has every accent", self.fm("complete", "l/Livre-Regular.ttf", "--name", "X", "--out", "x", em=t, ok=False))
+            self.assertIn("taken from", self.fm("complete", "l/Livre-Regular.ttf", "--name", "Outra", "--add", "ãç", "--out", "x", em=t))
+            roda("build", "--title", "l/Livre-Regular.ttf", "--text", "Barlow", "--mode", "game", "--out", "g", em=t, script=TYPO)
+
+    def test_foto(self):
+        """Uma folha preenchida, fotografada torta e com sombra, vira fonte."""
+        with tempfile.TemporaryDirectory() as t:
+            pathlib.Path(t, "foto.py").write_text('''# /// script
+# requires-python = ">=3.10"
+# dependencies = ["fonttools", "skia-pathops", "numpy", "opencv-python-headless"]
+# ///
+import sys
+sys.path.insert(0, sys.argv[1])
+import cv2, numpy as np, fontmaker as F
+im = cv2.imread("folha.png")
+for i, ch in enumerate(F.SHEET):
+    x, y = F.MARGIN + i % F.COLS * F.CELL, F.MARGIN + i // F.COLS * F.CELL
+    if ch in "´¨¸":
+        cv2.line(im, (x + 90, y + 70), (x + 110, y + 50), (30, 30, 30), 9)
+    else:
+        cv2.putText(im, ch, (x + 55, y + F.BASE), cv2.FONT_HERSHEY_SIMPLEX, 4.4, (30, 30, 30), 9, cv2.LINE_AA)
+h, w = im.shape[:2]
+M = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (0, h), (w, h)]), np.float32([(160, 120), (w + 60, 60), (90, h + 40), (w + 150, h + 170)]))
+b = cv2.warpPerspective(im, M, (w + 280, h + 280), borderValue=(90, 110, 130)).astype(float)
+b *= np.linspace(.6, 1, b.shape[1])[None, :, None]
+cv2.imwrite("foto.jpg", b.astype(np.uint8))
+''', encoding="utf-8")
+            self.fm("template", "--out", "folha.png", em=t)
+            self.fm(self.FM.parent, em=t, script="foto.py")
+            self.assertIn("Portuguese: complete", self.fm("trace", "foto.jpg", "--name", "Mao", "--out", "m", em=t))
+            self.confere(pathlib.Path(t, "m/Mao-Regular.ttf"))
 
 
 class Script(unittest.TestCase):

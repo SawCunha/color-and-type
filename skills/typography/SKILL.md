@@ -1,6 +1,6 @@
 ---
 name: typography
-description: Chooses fonts and sets type rules for websites, apps and games, with measured open fonts, side by side comparison, text sizes, CSS and Tailwind tokens, Unity and Unreal values, and checks of a font file for Portuguese accents and license. Use when someone asks which font to use or which fonts go together, wants a type scale, text sizes, line height or subtitles, finds text hard to read, or needs to know if a font may be used in a site or a sold game. Also use when they say "tipografia", "que fonte usar", "tamanho da letra" or "a fonte não tem acento". Not for colors (color-palette), drawing a logo or lettering, or writing the text itself.
+description: Chooses fonts and sets type rules for websites, apps and games, with measured open fonts, side by side comparison, text sizes, CSS and Tailwind tokens, Unity and Unreal values, and checks of a font file for Portuguese accents and license. Use when someone asks which font to use or which fonts go together, wants a type scale, text sizes, line height or subtitles, finds text hard to read, or needs to know if a font may be used in a site or a sold game. Also use when they say "tipografia", "que fonte usar", "tamanho da letra" or "a fonte não tem acento". Not for colors (color-palette), creating a font (font-maker), drawing a logo, or writing the text itself.
 ---
 
 # Typography
@@ -31,7 +31,7 @@ Moods: `calm warm playful elegant vintage retro medieval futuristic technical in
 - **Pairing is taste, not science.** The list is a start. What works: one font with character for titles, one plain for text, clearly different or the same family. Two fonts that almost match look like a mistake.
 - **Do not fall back on the same few.** Inter, Roboto, Poppins, Montserrat, Playfair Display and Fraunces turn up in most AI-made pages. They are good fonts; choose them for a reason, not by habit. The search already pushes the common ones down.
 - **One or two families, two or three weights.** In a game, a third for numbers is fine if it is a narrow or wide version of the text font. Each one more costs loading time and blurs what matters.
-- The measured list has 117 open families. Any other font works too, after `check`.
+- The measured list has 117 open families. Any other font works too, after `check`: write its file in place of the name, as in `--title MyFont.ttf`. To make a new font, or add an accent one lacks, use `font-maker`.
 
 ## Rules for any use
 

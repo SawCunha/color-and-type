@@ -10,6 +10,7 @@
   typo.py compare "TITLE + TEXT [+ NUMBERS]" "TITLE + TEXT" ... --out DIR [--lang pt] [--download]    one page, side by side
   typo.py build   --title FONT --text FONT --mode site --out DIR [--mono FONT] [--ratio 1.2] [--lang pt] [--download]
   typo.py build   --title FONT --text FONT --mode game --platform pc,tv,deck,phone --out DIR [--numbers FONT] [--download]
+  (--title, --text, --mono, --numbers and compare also take a file of yours: MyFont.ttf)
   typo.py check   FILE.ttf ... [--for site|game] [--chars "text the project uses"]
   typo.py contrast TEXT_HEX BACKGROUND_HEX --size 14 [--weight 400]
 """
@@ -38,7 +39,22 @@ def plain(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not unicodedata.combining(c)).strip()
 
 
+def own(path):
+    """A font file of the user's, measured now, in the same shape as the list."""
+    try:
+        r = fontfile.inspect(path)
+    except (OSError, ValueError) as e:
+        sys.exit(f"{path}: {e}")
+    if "span" not in r:
+        sys.exit(f"{path}: only TrueType fonts (TTF) with Latin letters can be measured for a scale")
+    w = r["axes"].get("wght")
+    return {"name": r["family"], "path": str(path), "own": True, "license": open_license(r) or "see the font's contract", "copyright": r["copyright"] or "no copyright inside the file", "reserved": "reserved font name" in (r["copyright"] + r["license"]).lower(),
+            "kind": "sans", "uses": "htu", "moods": [], "weights": w or [r["weight"] or 400], "variable": bool(w), "files": {}, "digits": "even" if r["even_digits"] else "tnum" if r["tnum"] else "uneven", **{k: r[k] for k in ("missing", "kb", "metrics", "avg", "zero", "x", "cap", "body", "span", "caps_only", "alike")}}
+
+
 def find(name):
+    if name.strip().lower().endswith((".ttf", ".otf", ".woff")):
+        return own(name.strip())
     key = plain(name).replace(" ", "")
     hits = [f for f in FONTS if plain(f["name"]).replace(" ", "") == key] or [f for f in FONTS if key and key in plain(f["name"]).replace(" ", "")]
     if len(hits) == 1:
@@ -172,6 +188,8 @@ def slug(f):
 
 def files(f):
     """[(css weight, address inside google/fonts, name without extension)]. One for a variable family, one for each weight otherwise."""
+    if f.get("own"):
+        return [(" ".join(map(str, f["weights"])) if f["variable"] else str(f["weights"][0]), f["path"], slug(f))]
     folder, file = f["path"].rsplit("/", 1)
     if f["variable"]:
         return [(f"{f['weights'][0]} {f['weights'][1]}", f["path"], slug(f))]
@@ -189,6 +207,10 @@ def download(fs, out):
     d.mkdir(parents=True, exist_ok=True)
     ok = []
     for f in {x["name"]: x for x in fs}.values():
+        if f.get("own"):
+            (d / f"{slug(f)}.ttf").write_bytes(Path(f["path"]).read_bytes())
+            ok.append(f["name"])
+            continue
         folder = f["path"].rsplit("/", 1)[0]
         lic = {"OFL-1.1": "OFL.txt", "Apache-2.0": "LICENSE.txt", "UFL-1.0": "UFL.txt"}[f["license"]]
         try:
@@ -208,7 +230,7 @@ def faces(fs, prefix="fonts/", ext="ttf"):
     for f in {x["name"]: x for x in fs}.values():
         for w, path, name in files(f):
             src = f"url('{prefix}{name}.{ext}') format('{'woff2' if ext == 'woff2' else 'truetype'}')"
-            if ext == "ttf":
+            if ext == "ttf" and not f.get("own"):
                 src += f", url('{RAW}{urllib.parse.quote(path)}') format('truetype')"
             out += f"@font-face {{\n  font-family: '{f['name']}';\n  src: {src};\n  font-weight: {w};\n  font-display: swap;\n}}\n"
     return out
@@ -274,7 +296,7 @@ def licenses(fs):
     fs = list({f["name"]: f for f in fs}.values())
     t = "# Fonts used\n\nShip this list and the full license text of each font with the project (credits screen, or a licenses page).\n"
     for f in fs:
-        t += f"\n## {f['name']}\n\n- {f['copyright']}\n- License: {f['license']}\n- Source: https://github.com/google/fonts/tree/main/{f['path'].rsplit('/', 1)[0]}\n"
+        t += f"\n## {f['name']}\n\n- {f['copyright']}\n- License: {f['license']}\n" + ("" if f.get("own") else f"- Source: https://github.com/google/fonts/tree/main/{f['path'].rsplit('/', 1)[0]}\n")
         if f["reserved"]:
             t += "- Reserved name: a cut-down or changed copy cannot keep this font's name. Use the whole file, or rename the copy.\n"
     return t
@@ -364,18 +386,19 @@ def build_game(a, t, b, nums):
     def file(f, w):
         w = near(f, w)
         return slug(f) + ("" if str(w) == "400" else f"-{w}") + ".ttf"
-    data = [dict(role=r, font=f["name"], file=file(f, w), px=px, weight=near(f, w), line=round(max(1.15 if f is t else 1.5 if r == "Body" else 1.3, f.get("span", 1.2)), 2), use=u) for r, f, px, w, u in rows]
+    data = [dict(role=r, _f=f, font=f["name"], file=file(f, w), px=px, weight=near(f, w), line=round(max(1.15 if f is t else 1.5 if r == "Body" else 1.3, f.get("span", 1.2)), 2), use=u) for r, f, px, w, u in rows]
     buf = io.StringIO()
     c = csv.writer(buf, lineterminator="\n")
     c.writerow(["---", "Font", "File", "SizePx1080", "Weight", "LineHeight", "Use"])
     c.writerows([d["role"], d["font"], d["file"], d["px"], d["weight"], d["line"], d["use"]] for d in data)
     write(out, "type_scale.csv", buf.getvalue())
     write(out, "TypeScale.cs", "// Pixels on a 1920x1080 reference screen. Set the canvas or panel to scale from that size.\npublic static class TypeScale\n{\n" + "".join(f"    public const float {d['role']} = {d['px']}f; // {d['file']}, line height {d['line']}: {d['use']}\n" for d in data) + "}\n")
+    by_name = {f["name"]: f for _, f, _, _, _ in rows}
     cut = sorted({(f["name"], near(f, w)) for _, f, _, w, _ in rows if f["variable"]})
     if cut:
         sh = "#!/bin/sh\n# Engines tend to read only the default weight of a variable font. This cuts one fixed file for each weight in use. Needs uv.\nset -e\ncd \"$(dirname \"$0\")/fonts\"\n"
         for name, w in cut:
-            f = find(name)
+            f = by_name[name]
             if f["reserved"]:
                 sh += f"\n# {name} has a reserved name: rename the font inside the new file before shipping it\n"
             pins = " ".join([f"wght={w}"])
@@ -389,7 +412,7 @@ def build_game(a, t, b, nums):
     by = {d["role"]: d for d in data}
     def el(role, extra=""):
         d = by[role]
-        return f'<div style="font:{d["weight"]} {d["px"]}px/{d["line"]} {stack(find(d["font"]))};{extra}">{show[role]}</div>'
+        return f'<div style="font:{d["weight"]} {d["px"]}px/{d["line"]} {stack(d["_f"])};{extra}">{show[role]}</div>'
     write(out, "preview.html", f"""<!doctype html><html lang="{'pt-BR' if a.lang == 'pt' else 'en'}"><meta charset="utf-8"><title>{t['name']} + {b['name']}</title><style>
 {faces([t, b, nums])}body{{margin:0;background:#000}}.s{{position:relative;width:1920px;height:1080px;overflow:hidden;color:#fff;background:linear-gradient(#5f7f96 0 38%,#c9a878 38% 52%,#7a5f49 52%)}}.s>*{{position:absolute}}
 .p{{background:#101418d9;padding:24px 32px;border-radius:8px}}</style><div class="s"><div style="left:60px;top:50px">{el('Title', 'text-shadow:0 0 6px #000,0 3px 0 #000')}</div>
@@ -409,7 +432,7 @@ def build_game(a, t, b, nums):
         if "p" in f["uses"] and not f.get("grid"):
             print(f"{f['name']}: pixel font with a native size this skill did not measure. Find it on the font page and use whole multiples")
     print("let the player raise all text up to 200%")
-    return {"reference": [1920, 1080], "platforms": plats, "roles": data}
+    return {"reference": [1920, 1080], "platforms": plats, "roles": [{k: v for k, v in d.items() if k != "_f"} for d in data]}
 
 
 def cmd_build(a):
