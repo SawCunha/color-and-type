@@ -114,6 +114,7 @@ uv run $W --help
 - Os arquivos para Unity, Unreal, Krita e Aseprite são gerados e conferidos no formato, mas **não** foram abertos dentro desses programas.
 - O teste de daltonismo é um cálculo, não um teste com pessoas.
 - Os climas ("calmo", "sombrio") são calculados pelas cores. O Wada não classificou as combinações assim.
+- A 1.0.0 foi publicada sem esperar o teste do instalador no macOS.
 - O volume 2 só existe no tom suave.
 - O instalador não foi testado dentro do OpenCode nem do Antigravity: segue as pastas usadas pelas skills de jogo.
 
@@ -126,7 +127,7 @@ SKILL_CORES_VERSAO=local sh install.sh ~/projetos/meu-projeto
 uv run package.py && uv run test_skills.py && uv run test_installer.py
 ```
 
-**Publicar:** aumente o número em `VERSION`, escreva o que mudou no `CHANGELOG.md` em `## 1.1.0 (data)` e envie para a `main`. O GitHub Actions testa no Windows, no macOS e no Linux, gera os pacotes e publica a versão. Se um teste falha, nada é publicado. Se o número não mudou, ele só testa.
+**Publicar:** aumente o número em `VERSION`, escreva o que mudou no `CHANGELOG.md` em `## 1.1.0 (data)` e envie para a `main`. O GitHub Actions testa no Windows e no Linux, gera os pacotes e publica a versão. Se um desses testes falha, nada é publicado. O macOS é testado à parte e não segura a publicação. Se o número não mudou, ele só testa.
 
 ## 8. Créditos
 
